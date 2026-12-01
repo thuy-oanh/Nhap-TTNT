@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Di Chuyển Xanh TP.HCM</title>
+    <link rel="stylesheet" href="css/dichuyenxanh.css">
+</head>
+<body>
+
+<div class="khunglon">
+    <h2>Di Chuyển Xanh TP.HCM</h2>
+
+    <datalist id="danh_sach_tram_goi_y">
+        {% for tram in danh_sach_tram %}
+        <option value="{{ tram }}"></option>
+        {% endfor %}
+    </datalist>
+
+    <div class="thanh-tim-kiem">
+        <div class="o-tim-kiem">
+            <label for="diem_di_tim">Trạm bắt đầu:</label>
+            <input type="text" id="diem_di_tim" list="danh_sach_tram_goi_y" value="Ga Bến Thành" placeholder="Nhập hoặc chọn trạm bắt đầu..." oninput="dongBoTimKiem('di')">
+        </div>
+        <div class="o-tim-kiem">
+            <label for="diem_den_tim">Trạm kết thúc:</label>
+            <input type="text" id="diem_den_tim" list="danh_sach_tram_goi_y" value="Ga Bến xe Suối Tiên" placeholder="Nhập hoặc chọn trạm kết thúc..." oninput="dongBoTimKiem('den')">
+        </div>
+        <button type="button" class="nut-xoa-tim" onclick="xoaThanhTimKiem()">Xóa tìm</button>
+    </div>
+
+    <div class="bo-cuc">
+        <div class="bentrai">
+            <div class="hang">
+                <div class="onhap">
+                    <label>Điểm xuất phát:</label>
+                    <select id="diem_di" onchange="dongBoTuSelect('di')">
+                        {% for tram in danh_sach_tram %}
+                        <option value="{{ tram }}" {% if tram == "Ga Bến Thành" %}selected{% endif %}>{{ tram }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="onhap">
+                    <label>Điểm đích đến:</label>
+                    <select id="diem_den" onchange="dongBoTuSelect('den')">
+                        {% for tram in danh_sach_tram %}
+                        <option value="{{ tram }}" {% if tram == "Ga Bến xe Suối Tiên" %}selected{% endif %}>{{ tram }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="hang">
+                <div class="onhap">
+                    <label>Thuật toán:</label>
+                    <select id="thuat_toan">
+                        <option value="A*">A*</option>
+                        <option value="UCS">UCS (Chi phí đều)</option>
+                    </select>
+                </div>
+                <div class="onhap">
+                    <label>Tiêu chí ưu tiên:</label>
+                    <select id="tieu_chi">
+                        <option value="Nhanh nhất">Nhanh nhất</option>
+                        <option value="Ít chuyển tuyến nhất">Ít chuyển tuyến nhất</option>
+                        <option value="Rẻ nhất">Rẻ nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="hang">
+                <div class="onhap">
+                    <label>Khung giờ (Bayes):</label>
+                    <select id="khung_gio">
+                        <option value="Bình thường">Bình thường</option>
+                        <option value="Cao điểm">Cao điểm</option>
+                    </select>
+                </div>
+                <div class="onhap">
+                    <label>Thời tiết (Bayes):</label>
+                    <select id="thoi_tiet">
+                        <option value="Nắng">Nắng</option>
+                        <option value="Mưa">Mưa</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="nut-chinh" onclick="guiYeuCauTimDuong()">TÌM LỘ TRÌNH</button>
+
+            <div class="ket-qua" id="hop_ket_qua">
+                <p id="thong_tin_tong" style="margin-top:0;"></p>
+                <ul id="danh_sach_buoc"></ul>
+            </div>
+        </div>
+
+        <div class="benphai">
+            <div class="khungbando">
+                <canvas id="banDoCanvas" width="1320" height="940"></canvas>
+                <div class="chuthich">
+                    <span><i class="cham" style="background: blue;"></i>14 Ga Metro số 1</span>
+                    <span><i class="cham" style="background: green;"></i>Trạm Xe Buýt</span>
+                    <span><i class="cham" style="background: black;"></i>Lộ trình tối ưu tìm được</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/dichuyenxanh.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+tram_di;tram_den;ten_tuyen;tg_di;tg_cho;gia_ve
+Ga Bến Thành;Ga Nhà hát Thành phố;Metro 1;2;15;6000
+Ga Bến Thành;Bến xe buýt Sài Gòn;Đi bộ;3;5;0
+Ga Nhà hát Thành phố;Ga Bến Thành;Metro 1;2;10;6000
+Ga Nhà hát Thành phố;Ga Ba Son;Metro 1;2;7.5;0
+Ga Nhà hát Thành phố;Cục Hải Quan TP;Đi bộ;4;0;0
+Ga Ba Son;Ga Nhà hát Thành phố;Metro 1;2;12;0
+Ga Ba Son;Ga Văn Thánh;Metro 1;3;9;3000
+Ga Ba Son;Nguyễn Siêu;Đi bộ;3;0;0
+Ga Văn Thánh;Ga Ba Son;Metro 1;3;7.5;3000
+Ga Văn Thánh;Ga Tân Cảng;Metro 1;2;7;0
+Ga Văn Thánh;Cầu Sài Gòn;Đi bộ;6;0;0
+Ga Tân Cảng;Ga Văn Thánh;Metro 1;2;8.5;0
+Ga Tân Cảng;Ga Thảo Điền;Metro 1;2;9.5;3000
+Ga Thảo Điền;Ga Tân Cảng;Metro 1;2;10;3000
+Ga Thảo Điền;Ga An Phú;Metro 1;2;7.5;0
+Ga An Phú;Ga Thảo Điền;Metro 1;2;3.5;0
+Ga An Phú;Ga Rạch Chiếc;Metro 1;2;4.5;2000
+Ga Rạch Chiếc;Ga An Phú;Metro 1;2;6.5;2000
+Ga Rạch Chiếc;Ga Phước Long;Metro 1;2;7.5;0
+Ga Phước Long;Ga Rạch Chiếc;Metro 1;2;8.5;0
+Ga Phước Long;Ga Bình Thái;Metro 1;2;12;2000
+Ga Bình Thái;Ga Phước Long;Metro 1;2;3.5;2000
+Ga Bình Thái;Ga Thủ Đức;Metro 1;2;7.5;0
+Ga Bình Thái;Trạm Ga Bình Thái;Đi bộ;2;0;0
+Ga Thủ Đức;Ga Bình Thái;Metro 1;2;7.5;0
+Ga Thủ Đức;Ga Khu Công nghệ Cao;Metro 1;3;9.5;3000
+Ga Khu Công nghệ Cao;Ga Thủ Đức;Metro 1;3;20;3000
+Ga Khu Công nghệ Cao;Ga Đại học Quốc Gia;Metro 1;2;5;0
+Ga Đại học Quốc Gia;Ga Khu Công nghệ Cao;Metro 1;2;14;0
+Ga Đại học Quốc Gia;Ga Bến xe Suối Tiên;Metro 1;3;7.5;0
+Ga Bến xe Suối Tiên;Ga Đại học Quốc Gia;Metro 1;3;13;0
+Nguyễn Siêu;Ga Ba Son;Đi bộ;3;0;0
+Nguyễn Siêu;Cục Hải Quan TP;Buýt 01;5;7;5000
+Cục Hải Quan TP;Nguyễn Siêu;Buýt 01;5;9;5000
+Cục Hải Quan TP;KTX Trần Hưng Đạo;Buýt 01;8;13;5000
+Cục Hải Quan TP;Ga Nhà hát Thành phố;Đi bộ;4;0;0
+Cục Hải Quan TP;Ngã tư Phú Nhuận;Buýt 03;20;7;6000
+KTX Trần Hưng Đạo;Cục Hải Quan TP;Buýt 01;8;7;5000
+KTX Trần Hưng Đạo;Bến xe Chợ Lớn;Buýt 01;15;9;5000
+Bến xe Chợ Lớn;KTX Trần Hưng Đạo;Buýt 01;15;8;5000
+Bến xe Chợ Lớn;Bệnh viện Chợ Rẫy;Buýt 06;6;10;7000
+Bến xe buýt Sài Gòn;Ga Bến Thành;Đi bộ;3;0;0
+Bến xe buýt Sài Gòn;Trạm Chợ Cũ;Buýt 03;4;15;6000
+Trạm Chợ Cũ;Bến xe buýt Sài Gòn;Buýt 03;4;16;6000
+Trạm Chợ Cũ;Cục Hải Quan TP;Buýt 03;6;17;6000
+Trạm Chợ Cũ;Lý Tự Trọng;Buýt 04;7;3;6000
+Ngã tư Phú Nhuận;Cục Hải Quan TP;Buýt 03;20;6;6000
+Ngã tư Phú Nhuận;Bệnh viện 175;Buýt 03;15;4;6000
+Bệnh viện 175;Ngã tư Phú Nhuận;Buýt 03;15;7.5;6000
+Lý Tự Trọng;Trạm Chợ Cũ;Buýt 04;8;7;6000
+Lý Tự Trọng;ETown Cộng Hòa;Buýt 04;25;7;6000
+ETown Cộng Hòa;Lý Tự Trọng;Buýt 04;25;10;6000
+ETown Cộng Hòa;Bến xe An Sương;Buýt 04;20;7;6000
+Bến xe An Sương;ETown Cộng Hòa;Buýt 04;20;7;6000
+Bệnh viện Chợ Rẫy;Bến xe Chợ Lớn;Buýt 06;6;6;7000
+Bệnh viện Chợ Rẫy;Đại học Sài Gòn;Buýt 06;12;6;7000
+Đại học Sài Gòn;Bệnh viện Chợ Rẫy;Buýt 06;12;9;7000
+Đại học Sài Gòn;Cầu Sài Gòn;Buýt 06;22;6;7000
+Cầu Sài Gòn;Đại học Sài Gòn;Buýt 06;21;13;7000
+Cầu Sài Gòn;Trạm Ga Bình Thái;Buýt 06;16;9;7000
+Cầu Sài Gòn;Ga Văn Thánh;Đi bộ;6;0;0
+Trạm Ga Bình Thái;Cầu Sài Gòn;Buýt 06;16;8;7000
+Trạm Ga Bình Thái;Ga Bình Thái;Đi bộ;2;0;0
+Ga Bến Thành;Trần Hưng Đạo;Buýt 155;1;7;5000
+Trần Hưng Đạo;Cầu Ông Lãnh;Buýt 155;1;7;5000
+Cầu Ông Lãnh;Hoàng Diệu;Buýt 155;3;7;5000
+Hoàng Diệu;Chùa Long Bửu;Buýt 155;1;7;5000
+Chùa Long Bửu;Tòa Nhà Millenium;Buýt 155;2;7;5000
+Tòa Nhà Millenium;Novaland Icon 56;Buýt 155;1;7;5000
+Novaland Icon 56;Trường Nguyễn Hữu Thọ;Buýt 155;1;7;5000
+Trường Nguyễn Hữu Thọ;Đại Học Luật;Buýt 155;1;7;5000
+Đại Học Luật;UBND Phường Xóm Chiếu;Buýt 155;1;7;5000
+UBND Phường Xóm Chiếu;Ngân Hàng Agribank;Buýt 155;1;7;5000
+Ngân Hàng Agribank;Đoàn Văn Bơ;Buýt 155;1;7;5000
+Đoàn Văn Bơ;Trạm Trung Chuyển Trên Đường Hàm Nghi;Buýt 155;4;7;5000
+Trạm Trung Chuyển Trên Đường Hàm Nghi;Nam Kỳ Khởi Nghĩa;Buýt 155;1;7;5000
+Nam Kỳ Khởi Nghĩa;Trạm Chợ Cũ;Buýt 155;1;7;5000
+Trạm Chợ Cũ;Đền Thờ Ấn Giáo, Pasteur;Buýt 155;1;7;5000
+Đền Thờ Ấn Giáo, Pasteur;Chợ Bến Thành;Buýt 155;1;7;5000
+Chợ Bến Thành;Ga Bến Thành;Buýt 155;1;7;5000
+Ga Bến Thành;Chùa Bà Ấn;Buýt 156V;1;7;5000
+Chùa Bà Ấn;Công Viên Tao Đàn;Buýt 156V;2;7;5000
+Công Viên Tao Đàn;Nguyễn Thị Diệu;Buýt 156V;1;7;5000
+Nguyễn Thị Diệu;Trường Nguyễn Thị Minh Khai;Buýt 156V;1;7;5000
+Trường Nguyễn Thị Minh Khai;Điện Biên Phủ;Buýt 156V;1;7;5000
+Điện Biên Phủ;Sở Xây Dựng;Buýt 156V;2;7;5000
+Sở Xây Dựng;Nhà Thờ Dòng Chúa Cứu Thế;Buýt 156V;1;7;5000
+Nhà Thờ Dòng Chúa Cứu Thế;Nguyễn Thông;Buýt 156V;1;7;5000
+Nguyễn Thông;Hòa Hưng;Buýt 156V;1;7;5000
+Hòa Hưng;Rạch Bùng Binh;Buýt 156V;1;7;5000
+Rạch Bùng Binh;Vòng Xoay Dân Chủ;Buýt 156V;1;7;5000
+Vòng Xoay Dân Chủ;Siêu Thị Maximark;Buýt 156V;1;7;5000
+Siêu Thị Maximark;Bệnh Viện Bình Dân;Buýt 156V;2;7;5000
+Bệnh Viện Bình Dân;Điện Biên Phủ;Buýt 156V;1;7;5000
+Điện Biên Phủ;Nguyễn Đình Chiểu;Buýt 156V;2;7;5000
+Nguyễn Đình Chiểu;Chợ Thái Bình;Buýt 156V;1;7;5000
+Chợ Thái Bình;Khách Sạn Viễn Đông;Buýt 156V;1;7;5000
+Khách Sạn Viễn Đông;Sân Khấu Sen Hồng;Buýt 156V;1;7;5000
+Sân Khấu Sen Hồng;Trường Emst Thalmann;Buýt 156V;1;7;5000
+Trường Emst Thalmann;Ga Bến Thành;Buýt 156V;1;7;5000
+Bến Xe Văn Thánh;Chợ Văn Thánh;Buýt 158;1;7;5000
+Chợ Văn Thánh;Ngã Ba Nguyễn Văn Thương - Ung Văn Khiêm;Buýt 158;1;7;5000
+Ngã Ba Nguyễn Văn Thương - Ung Văn Khiêm;Chung Cư Thế Kỷ 21;Buýt 158;1;7;5000
+Chung Cư Thế Kỷ 21;Công Viên Cầu Sài Gòn;Buýt 158;1;7;5000
+Công Viên Cầu Sài Gòn;Cầu Sài Gòn;Buýt 158;1;7;5000
+Cầu Sài Gòn;Khu Du Lịch Văn Thánh;Buýt 158;1;7;5000
+Khu Du Lịch Văn Thánh;Hẻm 36 Nguyễn Gia Trí;Buýt 158;1;7;5000
+Hẻm 36 Nguyễn Gia Trí;Đường Võ Oanh;Buýt 158;1;7;5000
+Đường Võ Oanh;ĐH Ngoại Thương – Cơ Sở 2;Buýt 158;1;7;5000
+ĐH Ngoại Thương – Cơ Sở 2;Đài Liệt Sĩ;Buýt 158;2;7;5000
+Đài Liệt Sĩ;Chùa Bửu Liên;Buýt 158;1;7;5000
+Chùa Bửu Liên;Coop Mart Cầu Kinh;Buýt 158;1;7;5000
+Coop Mart Cầu Kinh;UBND Phường 27 (cũ);Buýt 158;3;7;5000
+UBND Phường 27 (cũ);Cư Xá Thanh Đa - Lô P;Buýt 158;2;7;5000
+Cư Xá Thanh Đa - Lô P;Chợ Thanh Đa;Buýt 158;2;7;5000
+Chợ Thanh Đa;Coop Mart Cầu Kinh;Buýt 158;2;7;5000
+Coop Mart Cầu Kinh;Chùa Bửu Liên;Buýt 158;1;7;5000
+Chùa Bửu Liên;Chợ Phường 25;Buýt 158;1;7;5000
+Chợ Phường 25;Đại Học Ngoại Thương TP. HCM;Buýt 158;1;7;5000
+Đại Học Ngoại Thương TP. HCM;Trường ĐH Giao Thông Vận Tải TP.HCM;Buýt 158;1;7;5000
+Trường ĐH Giao Thông Vận Tải TP.HCM;Bến Xe Văn Thánh;Buýt 158;6;7;5000
+Bến Xe Buýt Ga Metro Văn Thánh;Ga Văn Thánh;Buýt 159;1;7;5000
+Ga Văn Thánh;Cầu Sài Gòn;Buýt 159;3;7;5000
+Cầu Sài Gòn;Công Viên Cầu Sài Gòn;Buýt 159;3;7;5000
+Công Viên Cầu Sài Gòn;Cầu Sài Gòn;Buýt 159;1;7;5000
+Cầu Sài Gòn;Khu Du Lịch Văn Thánh;Buýt 159;1;7;5000
+Khu Du Lịch Văn Thánh;Đại Học HUTECH;Buýt 159;1;7;5000
+Đại Học HUTECH;Cây Xăng Dầu;Buýt 159;1;7;5000
+Cây Xăng Dầu;Vòng Xoay Hàng Xanh;Buýt 159;1;7;5000
+Vòng Xoay Hàng Xanh;Đại Học Hồng Bàng;Buýt 159;1;7;5000
+Đại Học Hồng Bàng;Trạm Điện Nguyễn Cửu Vân;Buýt 159;2;7;5000
+Trạm Điện Nguyễn Cửu Vân;Cầu Điện Biên Phủ;Buýt 159;1;7;5000
+Cầu Điện Biên Phủ;Trạm Điện Nguyễn Cửu Vân;Buýt 159;1;7;5000
+Trạm Điện Nguyễn Cửu Vân;Đại Học Hồng Bàng;Buýt 159;1;7;5000
+Đại Học Hồng Bàng;Vòng Xoay Hàng Xanh;Buýt 159;1;7;5000
+Vòng Xoay Hàng Xanh;Đại Học HUTECH;Buýt 159;1;7;5000
+Đại Học HUTECH;Khu Du Lịch Văn Thánh;Buýt 159;1;7;5000
+Khu Du Lịch Văn Thánh;Bến Xe Buýt Ga Metro Văn Thánh;Buýt 159;3;7;5000
+Ga Bến Thành;Trạm Trung Chuyển Trên Đường Hàm Nghi;Đi bộ;3;0;0
+Trạm Trung Chuyển Trên Đường Hàm Nghi;Ga Bến Thành;Đi bộ;3;0;0
+Ga Bến Thành;Chợ Bến Thành;Đi bộ;5;0;0
+Chợ Bến Thành;Ga Bến Thành;Đi bộ;5;0;0
+Ga Văn Thánh;Bến Xe Văn Thánh;Đi bộ;2;0;0
+Bến Xe Văn Thánh;Ga Văn Thánh;Đi bộ;2;0;0
+Ga Văn Thánh;Chợ Văn Thánh;Đi bộ;3;0;0
+Chợ Văn Thánh;Ga Văn Thánh;Đi bộ;3;0;0
+Ga Văn Thánh;Khu Du Lịch Văn Thánh;Đi bộ;3;0;0
+Khu Du Lịch Văn Thánh;Ga Văn Thánh;Đi bộ;3;0;0
+Ga Văn Thánh;Bến Xe Buýt Ga Metro Văn Thánh;Đi bộ;2;0;0
+Bến Xe Buýt Ga Metro Văn Thánh;Ga Văn Thánh;Đi bộ;2;0;0
+Ga Tân Cảng;Công Viên Cầu Sài Gòn;Đi bộ;5;0;0
+Công Viên Cầu Sài Gòn;Ga Tân Cảng;Đi bộ;5;0;0
+

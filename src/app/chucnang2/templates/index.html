@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hệ chuyên gia giao thông</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <h1>HỆ CHUYÊN GIA GIAO THÔNG</h1>
+
+            <p>
+                Hệ thống hỗ trợ phân tích và phát hiện các hành vi
+                vi phạm quy định về trật tự, an toàn giao thông đường bộ.
+            </p>
+        </header>
+
+
+        <!-- SUY DIỄN LÙI MẪU -->
+        <section class="sample-backward">
+
+            <h2>SUY DIỄN LÙI MẪU</h2>
+
+            <div class="sample-question">
+                <span class="sample-label">Câu hỏi kiểm tra</span>
+
+                <h3>
+                    Xe máy chạy 60 km/h trong khu dân cư
+                    có vi phạm tốc độ không?
+                </h3>
+            </div>
+
+            <div id="sampleBackwardResult">
+                Đang thực hiện suy diễn lùi...
+            </div>
+
+        </section>
+
+
+        <form id="analysisForm">
+
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+
+                    <div>
+                        <h2>Thông tin phương tiện</h2>
+                        <p>Cung cấp thông tin về phương tiện và điều kiện lưu thông.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="vehicle">Loại phương tiện</label>
+
+                        <select id="vehicle">
+                            <option value="xe_mo_to">Xe mô tô</option>
+                            <option value="xe_gan_may">Xe gắn máy</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="area">Khu vực di chuyển</label>
+
+                        <select id="area">
+                            <option value="kdc">Trong khu dân cư</option>
+                            <option value="ngoai_kdc">Ngoài khu dân cư</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        <label for="road">Loại đường</label>
+
+                        <select id="road">
+
+                            <option value="duong_doi_nhieu_lan">
+                                Đường đôi hoặc đường một chiều
+                                có từ hai làn xe cơ giới
+                            </option>
+
+                            <option value="duong_mot_lan_hoac_hai_chieu">
+                                Đường hai chiều hoặc đường một chiều
+                                có một làn xe cơ giới
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="speed">Tốc độ đang chạy</label>
+
+                        <div class="input-with-unit">
+                            <input type="number" id="speed"
+                                   min="0" step="0.1" value="40" required>
+
+                            <span>km/h</span>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="sign_limit">
+                            Giới hạn tốc độ theo biển báo
+                        </label>
+
+                        <div class="input-with-unit">
+                            <input type="number" id="sign_limit"
+                                   min="0" step="0.1"
+                                   placeholder="Không bắt buộc">
+
+                            <span>km/h</span>
+                        </div>
+
+                        <small>
+                            Để trống nếu không có biển báo giới hạn tốc độ.
+                        </small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+
+                    <div>
+                        <h2>Hành vi cần kiểm tra</h2>
+                        <p>
+                            Chọn những hành vi mà người điều khiển
+                            phương tiện có thể đã thực hiện.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- NHÓM 1 -->
+                <div class="behavior-group">
+
+                    <h3>Điều khiển và di chuyển</h3>
+
+                    <div class="checkbox-list">
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="khong_chap_hanh_bien_bao">
+
+                            Không chấp hành biển báo, vạch kẻ đường
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="vuot_khong_bao_hieu">
+
+                            Vượt xe không có tín hiệu báo trước
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="chuyen_lan_sai">
+
+                            Chuyển làn đường sai quy định
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="di_sai_phan_duong">
+
+                            Đi không đúng phần đường
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="di_nguoc_chieu">
+
+                            Đi ngược chiều
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="behavior-group">
+
+                    <h3>Tín hiệu và an toàn phương tiện</h3>
+
+                    <div class="checkbox-list">
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="khong_su_dung_den">
+
+                            Không sử dụng đèn xe trong thời gian quy định
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="coi_gio_cam_kdc">
+
+                            Sử dụng còi trong khu dân cư vào giờ cấm
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="vuot_den_do">
+
+                            Không chấp hành tín hiệu đèn giao thông
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="vao_ham_khong_bat_den_gan">
+
+                            Vào hầm đường bộ không bật đèn chiếu sáng gần
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="dung_do_tren_cau">
+
+                            Dừng xe, đỗ xe trên cầu
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="behavior-group">
+
+                    <h3>Người điều khiển và người ngồi trên xe</h3>
+
+                    <div class="checkbox-list">
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="khong_doi_mu">
+
+                            Người lái xe không đội mũ bảo hiểm
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="nguoi_ngoi_sau_khong_mu">
+
+                            Người ngồi sau không đội mũ bảo hiểm
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="nguoi_duoc_cho_su_dung_o">
+
+                            Người được chở sử dụng ô khi tham gia giao thông
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="cho_tu_3_nguoi">
+
+                            Chở từ 3 người trở lên
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="dung_dien_thoai_hoac_o_am_thanh">
+
+                            Sử dụng điện thoại hoặc thiết bị âm thanh khi lái xe
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="behavior-group">
+
+                    <h3>Vi phạm về nồng độ cồn và chất kích thích</h3>
+
+                    <div class="checkbox-list">
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="con_tren_50_den_80">
+
+                            Có nồng độ cồn trên 50 đến 80 mg/100 ml máu
+                            hoặc trên 0,25 đến 0,4 mg/l khí thở
+                        </label>
+
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="behavior"
+                                   value="co_chat_ma_tuy">
+
+                            Trong cơ thể có chất ma túy
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="form-actions">
+
+                <p>
+                    Vui lòng kiểm tra lại thông tin trước khi phân tích.
+                </p>
+
+                <button type="submit">
+                    PHÂN TÍCH VI PHẠM
+                </button>
+
+            </div>
+
+        </form>
+
+        <section id="result">
+
+            <div class="section-heading">
+                <span class="section-number">03</span>
+
+                <div>
+                    <h2>Kết quả phân tích</h2>
+                    <p>Kết luận được hệ chuyên gia đưa ra dựa trên các luật đã xây dựng.</p>
+                </div>
+            </div>
+
+            <div id="resultContent">
+                <p>
+                    Kết quả phân tích sẽ được hiển thị tại đây
+                    sau khi bạn nhấn nút Phân tích vi phạm.
+                </p>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
