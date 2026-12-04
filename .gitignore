@@ -1,0 +1,17 @@
+# môi trường ảo / cache (đề bài cấm nộp)
+venv/
+.venv/
+.conda/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Chức năng 3: dữ liệu đầy đủ (rất nặng) KHÔNG đưa lên git -> ghi nguồn/link tải trong README.
+# Giữ lại data/sample/ (dữ liệu mẫu nhỏ) và models/ (file .keras đã huấn luyện).
+data/bienbao/
+data/raw/

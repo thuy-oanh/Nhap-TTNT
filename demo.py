@@ -1,4 +1,4 @@
-# demo.py - chạy Chức năng 1 và Chức năng 2 trên dữ liệu mẫu (data/sample/)
+# demo.py - chạy Chức năng 1, 2 và 3 trên dữ liệu mẫu (data/sample/)
 # [SỬA - Thúy Oanh] Trước đây demo.py chỉ gọi RULE.run_program_2() (Chức năng 2).
 # Thêm run_program_1() chạy Chức năng 1 bằng CHÍNH hàm N35.TimDuong.
 import os
@@ -10,6 +10,9 @@ import RULE
 # [THÊM - Thúy Oanh] gọi module Chức năng 1 trong src/search/N35.py
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "search"))
 import N35
+
+# [THÊM - Chức năng 3] thư mục mã nguồn mô hình CNN nhận diện biển báo (src/model/)
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "model"))
 
 TIEU_CHI = ["Nhanh nhất", "Ít chuyển tuyến nhất", "Rẻ nhất"]
 
@@ -128,6 +131,20 @@ def run_program_1():
         print(f"   Tổng: {k['TongTg']} phút | vé {k['TongVe']:,}đ | đổi tuyến {k['SoChuyen']}")
 
 
+def run_program_3():
+    """[THÊM - Chức năng 3] Nạp mô hình CNN đã huấn luyện (models/*.keras), đánh giá trên data/sample/bienbao.
+    Import TensorFlow nằm TRONG hàm: máy chưa cài TensorFlow vẫn chạy được Chức năng 1 và 2."""
+    try:
+        import demo_cnn
+    except ImportError as loi:
+        print("\n" + "#" * 70)
+        print("DEMO ĐỒ ÁN - CHƯƠNG TRÌNH 3: BỎ QUA vì thiếu thư viện:", loi)
+        print("Cài đặt bằng: python -m pip install -r requirements.txt  (cần Python 3.11 cho TensorFlow 2.16)")
+        print("#" * 70)
+        return
+    demo_cnn.chay_demo()
+
+
 def main():
     run_program_1()  # [THÊM - Thúy Oanh] Chức năng 1
 
@@ -137,6 +154,8 @@ def main():
     print("#" * 70)
 
     RULE.run_program_2()
+
+    run_program_3()  # [THÊM - Chức năng 3]
 
 
 if __name__ == "__main__":

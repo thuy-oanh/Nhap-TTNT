@@ -28,7 +28,7 @@ Kiểm tra phiên bản Python và Flask:
 Nếu chưa cài đặt Flask hoặc lệnh cài đặt ở trên báo thiếu thư viện, kiểm tra nội dung requirements.txt và thực hiện lại lệnh cài đặt.
 
 4. Cách chạy chương trình
-4.1. Chạy kiểm thử tổng hợp hai chức năng
+4.1. Chạy kiểm thử tổng hợp ba chức năng
 Tại thư mục gốc dự án, chạy:
 	python demo.py
 Chương trình thực hiện các nội dung kiểm tra tổng hợp:
@@ -36,6 +36,7 @@ Chương trình thực hiện các nội dung kiểm tra tổng hợp:
 - Kiểm tra việc ước lượng xác suất trễ bằng Naive Bayes.
 - Đối chiếu thực nghiệm thuật toán UCS và A* theo ba tiêu chí được cài đặt trong chương trình đối với Chức năng 1.
 - Chạy các nội dung suy diễn tiến và suy diễn lùi của Chức năng 2.
+- Nạp hai mô hình CNN đã huấn luyện (models/), đánh giá trên data/sample/bienbao và in accuracy, precision, recall, F1, các cặp biển hay bị nhầm (Chức năng 3).
 Kết quả hiển thị trên Terminal được dùng để theo dõi quá trình thực thi và làm minh chứng kiểm thử.
 4.2. Chức năng 1 – Tìm lộ trình đa phương thức
 	Bước 1. Tại thư mục gốc dự án, khởi động ứng dụng Flask:
@@ -68,6 +69,18 @@ Theo nội dung triển khai hiện tại, cơ sở tri thức có 20 luật. K�
 http://127.0.0.1:5000
 	Bước 3. Nhập/chọn thông tin tình huống theo các trường trên giao diện, thực hiện tra cứu và kiểm tra kết quả hệ chuyên gia trả về.
 Lưu ý khi chạy hai website: Hai ứng dụng Flask có thể cùng sử dụng cổng 5000. Vì vậy, hãy dừng ứng dụng đang chạy trong Terminal (thường dùng Ctrl + C) trước khi khởi động ứng dụng còn lại. Sau đó truy cập lại http://127.0.0.1:5000.
+
+4.4. Chức năng 3 – Nhận diện biển báo giao thông bằng CNN (TensorFlow/Keras)
+Yêu cầu môi trường: Python 3.11 và TensorFlow 2.16 trở lên (Keras 3), đã khai báo trong requirements.txt. Các bước dưới đây chạy tại thư mục gốc dự án.
+Chạy thử (không cần huấn luyện lại, dùng mô hình đã lưu trong models/):
+	python demo.py
+Phần "CHƯƠNG TRÌNH 3" in ra: thống kê dữ liệu mẫu, kết quả của hai mô hình trên data/sample/bienbao, kết quả trên toàn bộ tập test đã lưu trong models/metrics/, độ bền khi ảnh bị tối/mưa/nghiêng/che, và vài dự đoán mẫu kèm ý nghĩa biển.
+Huấn luyện lại từ đầu (tùy chọn, cần dữ liệu đầy đủ trong data/bienbao/train, val, test):
+	Bước 1. Cắt biển từ bộ dữ liệu YOLO: python src/model/chuan_bi_du_lieu.py yolo --nguon <thu_muc_du_lieu_tai_ve> --lop <danh sách lớp>
+	Bước 2. Huấn luyện cả hai mô hình: python src/model/huan_luyen.py
+	Bước 3. Tạo lại dữ liệu mẫu cho demo: python src/model/chuan_bi_du_lieu.py tao_mau --so_anh 6
+Các file chính trong src/model/: mo_hinh.py (CNN tự thiết kế và MobileNetV2), tang_cuong.py (mô phỏng tối, mưa, nghiêng, che), huan_luyen.py, danh_gia.py, nhan_dien.py (dùng cho Chức năng 4).
+Dùng trong Chức năng 4: from nhan_dien import NhanDienBienBao; NhanDienBienBao().du_doan(<ảnh>) trả về mã biển, tên biển, ý nghĩa, độ tin cậy và điều kiện đưa sang hệ luật của Chức năng 2.
 
 5. Nguồn và mô tả dữ liệu
 5.1. Chức năng 1 – Dữ liệu mạng lưới giao thông
@@ -103,6 +116,15 @@ Nguồn tra cứu:
 - Cơ sở dữ liệu quốc gia về văn bản pháp luật: https://vbpl.vn/
 - Cổng thông tin điện tử Chính phủ: https://vanban.chinhphu.vn/
 Kết quả xử phạt do hệ chuyên gia đưa ra là kết quả tham khảo theo các luật và dữ liệu được xây dựng trong phạm vi đồ án. Khi sử dụng cho tình huống thực tế, cần kiểm tra văn bản, điều khoản và hiệu lực áp dụng tại thời điểm tra cứu.
+5.4. Chức năng 3 – Dữ liệu ảnh biển báo
+- Nguồn dữ liệu: <ĐIỀN tên bộ dữ liệu, tác giả và đường link (Roboflow Universe/Kaggle/nhóm tự chụp)>.
+- Giấy phép: <ĐIỀN giấy phép của bộ dữ liệu, ví dụ CC BY 4.0>.
+- Số loại biển: <ĐIỀN> (đề yêu cầu tối thiểu 10). Số ảnh train/val/test: <ĐIỀN, xem bảng thống kê khi chạy chuan_bi_du_lieu.py>.
+- Dữ liệu gốc là bộ dữ liệu phát hiện đối tượng (ảnh cả cảnh kèm khung); nhóm cắt từng biển theo khung ra thư mục theo lớp bằng src/model/chuan_bi_du_lieu.py và giữ nguyên cách chia train/val/test của bộ gốc để tránh trùng ảnh giữa các tập.
+- data/bienbao/ (dữ liệu đầy đủ) không nộp trong file zip vì dung lượng lớn; data/sample/bienbao/ là dữ liệu mẫu đủ để chạy demo.py. Link tải dữ liệu đầy đủ: <ĐIỀN>.
+- Ảnh mô phỏng điều kiện thật (tối, mưa, nghiêng, bị che) được sinh tự động khi huấn luyện bởi src/model/tang_cuong.py; đây là ảnh mô phỏng, không phải ảnh chụp thật trong điều kiện đó.
+- Tên và ý nghĩa biển trong src/model/thong_tin_bien.py tham khảo QCVN 41:2024/BGTVT; kết quả nhận diện chỉ mang tính tham khảo.
+
 6. Ghi chú kiểm thử
 - Chạy lệnh từ thư mục gốc dự án để các đường dẫn tương đối đến mã nguồn và dữ liệu được phân giải đúng.
 - Khi kiểm thử website, cần bảo đảm Terminal vẫn đang chạy ứng dụng Flask tương ứng.
