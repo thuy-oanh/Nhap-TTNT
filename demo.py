@@ -5,6 +5,7 @@ import os
 import random
 import sys
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "rules"))
 import RULE
 
 # [THÊM - Thúy Oanh] gọi module Chức năng 1 trong src/search/N35.py

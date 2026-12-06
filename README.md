@@ -125,20 +125,22 @@ Thời gian chờ xe buýt cộng thêm được ước lượng theo công th�
 	Thời gian chờ thêm = P(Trễ | Khung giờ, Thời tiết) × 40 phút
 Trong đó, xác suất trễ được ước lượng từ dữ liệu bằng phương pháp Naive Bayes; 40 phút là hệ số giả định dùng trong mô hình của đồ án, không phải thời gian trễ tối đa hay cam kết thời gian của đơn vị vận tải.
 5.3. Chức năng 2 – Nguồn tra cứu văn bản pháp luật
-Đồ án tham khảo văn bản pháp luật về xử phạt vi phạm hành chính trong lĩnh vực giao thông, trong đó có Nghị định 168/2024/NĐ-CP.
+Đồ án tham khảo văn bản pháp luật về xử phạt vi phạm hành chính trong lĩnh vực giao thông đường bộ, trọng tâm là Nghị định 168/2024/NĐ-CP quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe.
 
 Nguồn tra cứu:
+- Nghị định 168/2024/NĐ-CP (Thư viện Pháp luật): https://thuvienphapluat.vn/van-ban/Giao-thong-Van-tai/Nghi-dinh-168-2024-ND-CP-xu-phat-vi-pham-hanh-chinh-an-toan-giao-thong-duong-bo-619502.aspx
 - Cơ sở dữ liệu quốc gia về văn bản pháp luật: https://vbpl.vn/
 - Cổng thông tin điện tử Chính phủ: https://vanban.chinhphu.vn/
-Kết quả xử phạt do hệ chuyên gia đưa ra là kết quả tham khảo theo các luật và dữ liệu được xây dựng trong phạm vi đồ án. Khi sử dụng cho tình huống thực tế, cần kiểm tra văn bản, điều khoản và hiệu lực áp dụng tại thời điểm tra cứu.
+Kết quả xử phạt do hệ chuyên gia đưa ra là kết quả tham khảo theo 20 luật và dữ liệu được xây dựng trong phạm vi đồ án. Khi sử dụng cho tình huống thực tế, cần kiểm tra văn bản, điều khoản và hiệu lực áp dụng tại thời điểm tra cứu.
+
 5.4. Chức năng 3 – Dữ liệu ảnh biển báo
-- Nguồn dữ liệu: <ĐIỀN tên bộ dữ liệu, tác giả và đường link (Roboflow Universe/Kaggle/nhóm tự chụp)>.
-- Giấy phép: <ĐIỀN giấy phép của bộ dữ liệu, ví dụ CC BY 4.0>.
-- Số loại biển: <ĐIỀN> (đề yêu cầu tối thiểu 10). Số ảnh train/val/test: <ĐIỀN, xem bảng thống kê khi chạy chuan_bi_du_lieu.py>.
-- Dữ liệu gốc là bộ dữ liệu phát hiện đối tượng (ảnh cả cảnh kèm khung); nhóm cắt từng biển theo khung ra thư mục theo lớp bằng src/model/chuan_bi_du_lieu.py và giữ nguyên cách chia train/val/test của bộ gốc để tránh trùng ảnh giữa các tập.
-- data/bienbao/ (dữ liệu đầy đủ) không nộp trong file zip vì dung lượng lớn; data/sample/bienbao/ là dữ liệu mẫu đủ để chạy demo.py. Link tải dữ liệu đầy đủ: <ĐIỀN>.
+- Nguồn dữ liệu: Nhóm tự chụp thực tế tại TP.HCM và khoanh cắt sát vùng biển báo bằng công cụ src/model/cat_bien_thu_cong.py.
+- Giấy phép: Dữ liệu nội bộ do nhóm tự thu thập phục vụ đồ án môn học (CC BY 4.0 cho mục đích học thuật).
+- Số loại biển: 14 loại biển (I.407a, I.414a, I.414c, I.434a, P.115, P.127, P.130, R.122, R.301d, W.201b, W.210, W.211a, W.224, W.225 – đạt yêu cầu tối thiểu 10 loại). Số ảnh train/val/test: 21 ảnh train / 4 ảnh val / 14 ảnh test (tổng cộng 39 ảnh đã cắt sát biển).
+- Dữ liệu gốc là ảnh chụp thực tế ngoài đường phố; nhóm cắt sát từng biển ra thư mục theo lớp bằng src/model/cat_bien_thu_cong.py, sau đó chia thành các tập train/val/test trong data/bienbao/ bằng src/model/chuan_bi_du_lieu.py (không trùng ảnh giữa các tập).
+- Thư mục data/ngoai/ lưu toàn bộ 39 ảnh chụp thực tế đã cắt sát biển của nhóm để chạy kiểm thử ngoài qua src/model/danh_gia_anh_ngoai.py; data/sample/bienbao/ chứa 14 ảnh mẫu (mỗi lớp 1 ảnh) đủ để chạy demo.py; data/bienbao/ (tập chia train/val/test khi huấn luyện) không nộp kèm mã nguồn để giữ gọn dung lượng và có thể tái tạo trực tiếp từ data/ngoai/ bằng lệnh: python src/model/chuan_bi_du_lieu.py chia --nguon data/ngoai.
 - Ảnh mô phỏng điều kiện thật (tối, mưa, nghiêng, bị che) được sinh tự động khi huấn luyện bởi src/model/tang_cuong.py; đây là ảnh mô phỏng, không phải ảnh chụp thật trong điều kiện đó.
-- Tên và ý nghĩa biển trong src/model/thong_tin_bien.py tham khảo QCVN 41:2024/BGTVT; kết quả nhận diện chỉ mang tính tham khảo.
+- Tên và ý nghĩa biển trong src/model/thong_tin_bien.py tham khảo QCVN 41:2024/BGTVT và công cụ tra cứu biển báo giao thông đường bộ (https://dulieuphapluat.vn/cong-cu/tra-cuu-bien-bao-giao-thong.html); kết quả nhận diện chỉ mang tính tham khảo.
 
 6. Ghi chú kiểm thử
 - Chạy lệnh từ thư mục gốc dự án để các đường dẫn tương đối đến mã nguồn và dữ liệu được phân giải đúng.
