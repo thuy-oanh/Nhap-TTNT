@@ -1,6 +1,6 @@
 # Chức năng 3 - nhận diện một ảnh biển báo bằng mô hình đã huấn luyện. Đây là cầu nối sang Chức năng 4.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Cách dùng trong Chức năng 4 (Flask):
 #     from nhan_dien import NhanDienBienBao

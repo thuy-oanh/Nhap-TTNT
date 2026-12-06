@@ -4,9 +4,11 @@ import sys
 from flask import Flask, jsonify, render_template, render_template_string, request, send_from_directory
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
+GIAODIEN_TRANGCHU_DIR = os.path.join(APP_DIR, "giaodientrangchu")
 CHUCNANG1_DIR = os.path.join(APP_DIR, "chucnang1")
 SEARCH_UI_DIR = os.path.join(CHUCNANG1_DIR, "giaodien")
 CHUCNANG2_DIR = os.path.join(APP_DIR, "chucnang2")
+DATA_SAMPLE_DIR = os.path.abspath(os.path.join(APP_DIR, "..", "..", "data", "sample"))
 
 for p in (CHUCNANG1_DIR, CHUCNANG2_DIR):
     if p not in sys.path:
@@ -25,12 +27,27 @@ app = Flask(
 
 @app.route("/")
 def trang_chu():
-    duong_dan = os.path.join(APP_DIR, "giaodientrangchu", "trangchu.html")
+    duong_dan = os.path.join(GIAODIEN_TRANGCHU_DIR, "trangchu.html")
     with open(duong_dan, encoding="utf-8") as f:
         return f.read()
 
 
-# --- CHỨC NĂNG 1 (Search - N35.py) ---
+@app.route("/trangchu-css/<path:filename>")
+def trang_chu_css(filename):
+    return send_from_directory(os.path.join(GIAODIEN_TRANGCHU_DIR, "css"), filename)
+
+
+@app.route("/trangchu-js/<path:filename>")
+def trang_chu_js(filename):
+    return send_from_directory(os.path.join(GIAODIEN_TRANGCHU_DIR, "js"), filename)
+
+
+@app.route("/anh-nen/<path:ten_file>")
+def lay_anh_nen(ten_file):
+    return send_from_directory(DATA_SAMPLE_DIR, ten_file)
+
+
+# CHỨC NĂNG 1
 @app.route("/chucnang1")
 def chuc_nang_1():
     danh_sach_tram = sorted(list(search_mod.TaiDanhSachTram().keys()))
@@ -101,7 +118,7 @@ def api_danh_sach_tuyen():
     return jsonify(tuyen_list)
 
 
-# --- CHỨC NĂNG 2 (Rules - he_chuyen_gia_giao_thong.py) ---
+# CHỨC NĂNG 2
 @app.route("/chucnang2")
 def chuc_nang_2():
     return render_template("index.html")
@@ -158,7 +175,13 @@ def sample_backward():
     return jsonify({"success": True, "result": result})
 
 
+
+
+
+
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)
-
+    
     

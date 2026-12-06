@@ -1,7 +1,7 @@
 # Chức năng 3 - Nhận diện biển báo giao thông Việt Nam (CNN, TensorFlow/Keras)
 # File: cau_hinh.py - hằng số và đường dẫn dùng chung cho toàn bộ Chức năng 3.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 import json
 import os
 

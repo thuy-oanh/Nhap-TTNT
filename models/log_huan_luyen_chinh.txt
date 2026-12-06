@@ -1,0 +1,157 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796378965.966601   31804 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796378968.502093   31804 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796378970.621046   31804 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Found 21 files belonging to 14 classes.
+Found 4 files belonging to 14 classes.
+Found 14 files belonging to 14 classes.
+C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+
+Các lớp (14): ['i407a', 'i414a', 'i414c', 'i434a', 'p115', 'p127', 'p130', 'r122', 'r301d', 'w201b', 'w210', 'w211a', 'w224', 'w225']
+Tăng cường dữ liệu: BẬT
+
+################ HUẤN LUYỆN: cnn_tu_thiet_ke ################
+Epoch 1/30
+30/30 - 16s - 540ms/step - accuracy: 0.3016 - loss: 2.0701 - val_accuracy: 0.0000e+00 - val_loss: 3.3776 - learning_rate: 0.0010
+Epoch 2/30
+30/30 - 12s - 391ms/step - accuracy: 0.4937 - loss: 1.3798 - val_accuracy: 0.5000 - val_loss: 3.0664 - learning_rate: 0.0010
+Epoch 3/30
+30/30 - 12s - 396ms/step - accuracy: 0.5968 - loss: 0.9419 - val_accuracy: 0.0000e+00 - val_loss: 3.9055 - learning_rate: 0.0010
+Epoch 4/30
+30/30 - 12s - 391ms/step - accuracy: 0.7635 - loss: 0.5817 - val_accuracy: 0.2500 - val_loss: 5.1720 - learning_rate: 0.0010
+Epoch 5/30
+30/30 - 12s - 410ms/step - accuracy: 0.8444 - loss: 0.4016 - val_accuracy: 0.5000 - val_loss: 4.5081 - learning_rate: 0.0010
+Epoch 6/30
+30/30 - 13s - 438ms/step - accuracy: 0.9032 - loss: 0.2809 - val_accuracy: 0.5000 - val_loss: 4.5031 - learning_rate: 5.0000e-04
+Epoch 7/30
+30/30 - 13s - 422ms/step - accuracy: 0.9317 - loss: 0.1375 - val_accuracy: 0.5000 - val_loss: 3.7250 - learning_rate: 5.0000e-04
+Epoch 8/30
+30/30 - 12s - 413ms/step - accuracy: 0.9730 - loss: 0.0872 - val_accuracy: 0.2500 - val_loss: 4.8268 - learning_rate: 5.0000e-04
+
+  === cnn_tu_thiet_ke ===  (14 ảnh, 1209838 tham số)
+  Accuracy: 0.0714 | macro-Precision: 0.0238 | macro-Recall: 0.0714 | macro-F1: 0.0357
+  Lớp        Precision    Recall        F1   Số ảnh
+  i407a          0.000     0.000     0.000        1
+  i414a          0.000     0.000     0.000        1
+  i414c          0.000     0.000     0.000        1
+  i434a          0.000     0.000     0.000        1
+  p115           0.000     0.000     0.000        1
+  p127           0.000     0.000     0.000        1
+  p130           0.000     0.000     0.000        1
+  r122           0.000     0.000     0.000        1
+  r301d          0.333     1.000     0.500        1
+  w201b          0.000     0.000     0.000        1
+  w210           0.000     0.000     0.000        1
+  w211a          0.000     0.000     0.000        1
+  w224           0.000     0.000     0.000        1
+  w225           0.000     0.000     0.000        1
+  Các cặp biển hay bị nhầm (thật -> dự đoán):
+    i407a    -> r301d      1 ảnh (100.0% của lớp)
+    i414a    -> r301d      1 ảnh (100.0% của lớp)
+    i414c    -> i407a      1 ảnh (100.0% của lớp)
+    i434a    -> w225       1 ảnh (100.0% của lớp)
+    p115     -> w211a      1 ảnh (100.0% của lớp)
+  Độ bền theo điều kiện (accuracy):  goc: 0.071 | toi: 0.214 | mua: 0.143 | nghieng: 0.071 | che: 0.143
+
+################ HUẤN LUYỆN: mobilenetv2_transfer ################
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_96_no_top.h5
+
+[1m      0/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m  24576/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m21s[0m 2us/step
+[1m  57344/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m18s[0m 2us/step
+[1m 106496/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m14s[0m 2us/step
+[1m 188416/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m10s[0m 1us/step
+[1m 319488/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m7s[0m 1us/step 
+[1m 581632/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m4s[0m 1us/step
+[1m1048576/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m1654784/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m2277376/9406464[0m [32m━━━━[0m[37m━━━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m2867200/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m3473408/9406464[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m4079616/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m4685824/9406464[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5292032/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5849088/9406464[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5931008/9406464[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 0us/step
+[1m7077888/9406464[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 0us/step
+[1m7667712/9406464[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m8257536/9406464[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m8847360/9406464[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m9406464/9406464[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 0us/step
+C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/15
+30/30 - 9s - 284ms/step - accuracy: 0.3746 - loss: 2.1282 - val_accuracy: 0.2500 - val_loss: 2.0213 - learning_rate: 0.0010
+Epoch 2/15
+30/30 - 3s - 94ms/step - accuracy: 0.7159 - loss: 0.7826 - val_accuracy: 0.2500 - val_loss: 1.4956 - learning_rate: 0.0010
+Epoch 3/15
+30/30 - 3s - 92ms/step - accuracy: 0.8127 - loss: 0.4791 - val_accuracy: 0.2500 - val_loss: 1.1583 - learning_rate: 0.0010
+Epoch 4/15
+30/30 - 3s - 84ms/step - accuracy: 0.8476 - loss: 0.3925 - val_accuracy: 0.2500 - val_loss: 1.2732 - learning_rate: 0.0010
+Epoch 5/15
+30/30 - 3s - 91ms/step - accuracy: 0.8778 - loss: 0.3031 - val_accuracy: 0.2500 - val_loss: 1.3362 - learning_rate: 0.0010
+Epoch 6/15
+30/30 - 3s - 88ms/step - accuracy: 0.8825 - loss: 0.2955 - val_accuracy: 0.5000 - val_loss: 1.1963 - learning_rate: 0.0010
+Epoch 7/15
+30/30 - 2s - 71ms/step - accuracy: 0.9143 - loss: 0.2725 - val_accuracy: 0.5000 - val_loss: 1.1313 - learning_rate: 5.0000e-04
+Epoch 8/15
+30/30 - 2s - 73ms/step - accuracy: 0.9048 - loss: 0.2353 - val_accuracy: 0.5000 - val_loss: 1.1031 - learning_rate: 5.0000e-04
+Epoch 9/15
+30/30 - 2s - 66ms/step - accuracy: 0.9127 - loss: 0.2204 - val_accuracy: 0.5000 - val_loss: 1.1371 - learning_rate: 5.0000e-04
+Epoch 10/15
+30/30 - 2s - 65ms/step - accuracy: 0.9190 - loss: 0.2329 - val_accuracy: 0.5000 - val_loss: 1.0434 - learning_rate: 5.0000e-04
+Epoch 11/15
+30/30 - 2s - 63ms/step - accuracy: 0.9063 - loss: 0.2248 - val_accuracy: 0.5000 - val_loss: 1.0425 - learning_rate: 5.0000e-04
+Epoch 12/15
+30/30 - 2s - 65ms/step - accuracy: 0.9270 - loss: 0.2053 - val_accuracy: 0.5000 - val_loss: 0.9391 - learning_rate: 5.0000e-04
+Epoch 13/15
+30/30 - 2s - 63ms/step - accuracy: 0.9111 - loss: 0.2272 - val_accuracy: 0.5000 - val_loss: 1.0115 - learning_rate: 5.0000e-04
+Epoch 14/15
+30/30 - 3s - 86ms/step - accuracy: 0.9222 - loss: 0.1912 - val_accuracy: 0.5000 - val_loss: 1.0503 - learning_rate: 5.0000e-04
+Epoch 15/15
+30/30 - 2s - 65ms/step - accuracy: 0.9333 - loss: 0.1887 - val_accuracy: 0.5000 - val_loss: 0.8942 - learning_rate: 5.0000e-04
+Epoch 1/15
+30/30 - 6s - 212ms/step - accuracy: 0.9270 - loss: 0.1972 - val_accuracy: 0.5000 - val_loss: 1.1167 - learning_rate: 1.0000e-05
+Epoch 2/15
+30/30 - 3s - 83ms/step - accuracy: 0.9397 - loss: 0.1495 - val_accuracy: 0.5000 - val_loss: 1.1164 - learning_rate: 1.0000e-05
+Epoch 3/15
+30/30 - 3s - 85ms/step - accuracy: 0.9397 - loss: 0.1374 - val_accuracy: 0.5000 - val_loss: 1.1462 - learning_rate: 1.0000e-05
+Epoch 4/15
+30/30 - 3s - 84ms/step - accuracy: 0.9540 - loss: 0.1141 - val_accuracy: 0.5000 - val_loss: 1.1944 - learning_rate: 1.0000e-05
+Epoch 5/15
+30/30 - 2s - 81ms/step - accuracy: 0.9508 - loss: 0.1374 - val_accuracy: 0.5000 - val_loss: 1.3251 - learning_rate: 1.0000e-05
+Epoch 6/15
+30/30 - 2s - 80ms/step - accuracy: 0.9397 - loss: 0.0980 - val_accuracy: 0.5000 - val_loss: 1.1469 - learning_rate: 5.0000e-06
+
+  === mobilenetv2_transfer ===  (14 ảnh, 2275918 tham số)
+  Accuracy: 0.7143 | macro-Precision: 0.6429 | macro-Recall: 0.7143 | macro-F1: 0.6667
+  Lớp        Precision    Recall        F1   Số ảnh
+  i407a          0.000     0.000     0.000        1
+  i414a          0.000     0.000     0.000        1
+  i414c          0.000     0.000     0.000        1
+  i434a          1.000     1.000     1.000        1
+  p115           1.000     1.000     1.000        1
+  p127           1.000     1.000     1.000        1
+  p130           1.000     1.000     1.000        1
+  r122           1.000     1.000     1.000        1
+  r301d          1.000     1.000     1.000        1
+  w201b          0.000     0.000     0.000        1
+  w210           0.500     1.000     0.667        1
+  w211a          1.000     1.000     1.000        1
+  w224           1.000     1.000     1.000        1
+  w225           0.500     1.000     0.667        1
+  Các cặp biển hay bị nhầm (thật -> dự đoán):
+    i407a    -> w210       1 ảnh (100.0% của lớp)
+    i414a    -> i414c      1 ảnh (100.0% của lớp)
+    i414c    -> i414a      1 ảnh (100.0% của lớp)
+    w201b    -> w225       1 ảnh (100.0% của lớp)
+  Độ bền theo điều kiện (accuracy):  goc: 0.714 | toi: 0.500 | mua: 0.571 | nghieng: 0.571 | che: 0.500
+
+================ TÓM TẮT ================
+cnn_tu_thiet_ke              accuracy=0.0714  macro-F1=0.0357
+mobilenetv2_transfer         accuracy=0.7143  macro-F1=0.6667
+
+Đã lưu mô hình (.keras) vào models/ và kết quả đánh giá vào models/metrics/

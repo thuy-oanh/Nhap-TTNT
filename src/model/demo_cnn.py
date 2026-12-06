@@ -1,6 +1,6 @@
 # Chức năng 3 - phần demo: nạp mô hình ĐÃ HUẤN LUYỆN trong models/, chạy trên data/sample/bienbao, in độ đo.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Được gọi từ demo.py (run_program_3). Không huấn luyện lại -> chạy trong vài chục giây trên CPU.
 import json

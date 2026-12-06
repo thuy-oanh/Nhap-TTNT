@@ -13,77 +13,90 @@ Ga Thủ Đức;44;2
 Ga Khu Công nghệ Cao;48;2
 Ga Đại học Quốc Gia;52;2
 Ga Bến xe Suối Tiên;56;2
-Chùa Bà Ấn;1.8;5
-Công Viên Tao Đàn;1.8;7.3
-Nguyễn Thị Diệu;1.8;9.1
-Trường Nguyễn Thị Minh Khai;1.8;10.9
-Điện Biên Phủ;1.8;12.7
-Sở Xây Dựng;1.8;14.5
-Nhà Thờ Dòng Chúa Cứu Thế;1.8;16.3
-Nguyễn Thông;1.8;18.1
-Hòa Hưng;1.8;19.9
-Rạch Bùng Binh;1.8;21.7
-Vòng Xoay Dân Chủ;1.8;23.5
-Siêu Thị Maximark;5.2;23.5
-Bệnh Viện Bình Dân;5.2;21.7
-Nguyễn Đình Chiểu;5.2;19.9
-Chợ Thái Bình;5.2;18.1
-Khách Sạn Viễn Đông;5.2;16.3
-Sân Khấu Sen Hồng;5.2;14.5
-Trường Emst Thalmann;5.2;12.7
-Bến xe buýt Sài Gòn;8.8;6
-Trạm Chợ Cũ;8.8;10.0
-Lý Tự Trọng;8.8;14.5
-ETown Cộng Hòa;8.8;19.0
-Bến xe An Sương;8.8;23.5
-Chợ Bến Thành;12.5;5
-Trạm Trung Chuyển Trên Đường Hàm Nghi;12.5;7.5
-Nam Kỳ Khởi Nghĩa;12.5;9.5
-Đền Thờ Ấn Giáo, Pasteur;12.5;11.5
-Trần Hưng Đạo;16.0;5
-Cầu Ông Lãnh;16.0;7
-Hoàng Diệu;16.0;9.5
-Chùa Long Bửu;16.0;11.5
-Tòa Nhà Millenium;16.0;13.5
-Novaland Icon 56;16.0;15
-Trường Nguyễn Hữu Thọ;16.0;17.5
-Đại Học Luật;16.0;19.5
-UBND Phường Xóm Chiếu;16.0;21.5
-Ngân Hàng Agribank;12.5;21.5
-Đoàn Văn Bơ;12.5;19.5
-Nguyễn Siêu;20.5;5
-Cục Hải Quan TP;20.5;10.0
-KTX Trần Hưng Đạo;20.5;16.5
-Bến xe Chợ Lớn;20.5;23.5
-Ngã tư Phú Nhuận;25;10.0
-Bệnh viện 175;25;16.5
-Bến Xe Buýt Ga Metro Văn Thánh;30.5;7
-Khu Du Lịch Văn Thánh;30.5;8.0
-Đại Học HUTECH;30.5;10.5
-Cây Xăng Dầu;30.5;13.0
-Vòng Xoay Hàng Xanh;30.5;15
-Đại Học Hồng Bàng;30.5;18.0
-Trạm Điện Nguyễn Cửu Vân;30.5;20.5
-Cầu Điện Biên Phủ;30.5;23.0
-Bến Xe Văn Thánh;36.0;5
-Chợ Văn Thánh;41;5
-Ngã Ba Nguyễn Văn Thương - Ung Văn Khiêm;45;5
-Chung Cư Thế Kỷ 21;50;5
-Hẻm 36 Nguyễn Gia Trí;36.0;13.5
-Đường Võ Oanh;36.0;15
-ĐH Ngoại Thương – Cơ Sở 2;36.0;17.5
-Đài Liệt Sĩ;36.0;19.5
-Chùa Bửu Liên;36.0;21.5
-Coop Mart Cầu Kinh;36.0;23.5
-UBND Phường 27 (cũ);41.0;23.5
-Cư Xá Thanh Đa - Lô P;41.0;21.5
-Chợ Thanh Đa;41.0;19.5
-Chợ Phường 25;41.0;17.0
-Đại Học Ngoại Thương TP. HCM;41.0;14.5
-Trường ĐH Giao Thông Vận Tải TP.HCM;41.0;12.0
-Công Viên Cầu Sài Gòn;55;5
-Cầu Sài Gòn;48;8.0
-Trạm Ga Bình Thái;55.0;8.0
-Đại học Sài Gòn;48;23.5
-Bệnh viện Chợ Rẫy;34.5;25
+
+Chùa Bà Ấn;2;6
+Công Viên Tao Đàn;2;8
+Nguyễn Thị Diệu;2;10
+Trường Nguyễn Thị Minh Khai;2;12
+Điện Biên Phủ;2;16
+Sở Xây Dựng;2;18
+Nhà Thờ Dòng Chúa Cứu Thế;2;20
+Nguyễn Thông;2;22
+Hòa Hưng;2;24
+
+Trường Emst Thalmann;7;7
+Sân Khấu Sen Hồng;7;9
+Khách Sạn Viễn Đông;7;11
+Chợ Thái Bình;7;13
+Nguyễn Đình Chiểu;7;15
+Bệnh Viện Bình Dân;7;17
+Siêu Thị Maximark;7;19
+Vòng Xoay Dân Chủ;7;21
+Rạch Bùng Binh;7;23
+
+Bến xe buýt Sài Gòn;12;6
+Trạm Chợ Cũ;12;8
+Lý Tự Trọng;12;10
+ETown Cộng Hòa;12;12
+Bến xe An Sương;12;14
+
+Chợ Bến Thành;17;7
+Trạm Trung Chuyển Trên Đường Hàm Nghi;17;9
+Nam Kỳ Khởi Nghĩa;17;11
+Đền Thờ Ấn Giáo, Pasteur;17;13
+Đoàn Văn Bơ;17;15
+Ngân Hàng Agribank;17;17
+UBND Phường Xóm Chiếu;17;19
+
+Trần Hưng Đạo;22;6
+Cầu Ông Lãnh;22;8
+Hoàng Diệu;22;10
+Chùa Long Bửu;22;12
+Tòa Nhà Millenium;22;14
+Novaland Icon 56;22;16
+Trường Nguyễn Hữu Thọ;22;18
+Đại Học Luật;22;20
+
+Nguyễn Siêu;27;7
+Cục Hải Quan TP;27;9
+KTX Trần Hưng Đạo;27;11
+Bến xe Chợ Lớn;27;13
+
+Ngã tư Phú Nhuận;32;10
+Bệnh viện 175;32;12
+
+Trạm Ga Bình Thái;37;8
+Cầu Sài Gòn;37;9
+Đại học Sài Gòn;37;11
+Bệnh viện Chợ Rẫy;37;13
+
+Trường ĐH Giao Thông Vận Tải TP.HCM;42;7.5
+Đại Học Ngoại Thương TP. HCM;42;10
+Chợ Phường 25;42;12
+Chùa Bửu Liên;42;14
+Coop Mart Cầu Kinh;42;16
+Chợ Thanh Đa;42;18
+
+Hẻm 36 Nguyễn Gia Trí;47;8.5
+Đường Võ Oanh;47;11
+ĐH Ngoại Thương – Cơ Sở 2;47;13
+Đài Liệt Sĩ;47;15
+UBND Phường 27 (cũ);47;17
+Cư Xá Thanh Đa - Lô P;47;19
+
+Bến Xe Buýt Ga Metro Văn Thánh;52;8
+Khu Du Lịch Văn Thánh;52;10
+Đại Học HUTECH;52;12
+Cây Xăng Dầu;52;14
+Vòng Xoay Hàng Xanh;52;16
+Đại Học Hồng Bàng;52;18
+Trạm Điện Nguyễn Cửu Vân;52;20
+Cầu Điện Biên Phủ;52;22
+
+Công Viên Cầu Sài Gòn;22;5
+Chung Cư Thế Kỷ 21;30;5
+Ngã Ba Nguyễn Văn Thương - Ung Văn Khiêm;38;5
+Chợ Văn Thánh;46;5
+Bến Xe Văn Thánh;54;5
+
 

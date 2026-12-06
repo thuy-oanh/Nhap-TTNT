@@ -1,6 +1,6 @@
 # Chức năng 3 - huấn luyện CNN tự thiết kế và MobileNetV2 transfer learning.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Cách chạy (từ thư mục gốc dự án):
 #   python src/model/huan_luyen.py                      # huấn luyện cả hai mô hình

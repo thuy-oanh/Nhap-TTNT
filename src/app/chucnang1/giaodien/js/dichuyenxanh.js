@@ -121,7 +121,7 @@ function veBanDo(loTrinhTram = []) {
 
     ctx.fillStyle = "rgb(255, 255, 206)";
     ctx.fillRect(18, 150, 1284, 765);
-    ctx.strokeStyle = "#d4ac0d";
+    ctx.strokeStyle = "yellow";
     ctx.lineWidth = 2;
     ctx.strokeRect(18, 150, 1284, 765);
     ctx.fillStyle = "black";
@@ -143,9 +143,9 @@ function veBanDo(loTrinhTram = []) {
             } else if (loaiThuong.includes("đi bộ") || loaiThuong.includes("di bo") || loaiThuong === "dibo") {
                 ctx.strokeStyle = "gray";
                 ctx.lineWidth = 1.6;
-                ctx.setLineDash([5, 6]);
+                ctx.setLineDash([]);
             } else {
-                ctx.strokeStyle = "yellow";
+                ctx.strokeStyle = "green";
                 ctx.lineWidth = 2.2;
                 ctx.setLineDash([]);
             }

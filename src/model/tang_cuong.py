@@ -1,6 +1,6 @@
 # Chức năng 3 - tăng cường dữ liệu mô phỏng điều kiện thật: tối, mưa, nghiêng, bị che một phần.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Quy ước: ảnh là tensor float32 kích thước [B, H, W, 3], giá trị 0..255.
 # Mỗi hàm tự quyết định ngẫu nhiên TỪNG ẢNH trong batch có bị biến đổi hay không (tham số p).

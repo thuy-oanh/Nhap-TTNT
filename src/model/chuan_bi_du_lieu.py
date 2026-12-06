@@ -1,6 +1,6 @@
 # Chức năng 3 - chuẩn bị dữ liệu ảnh biển báo.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Phần lớn bộ dữ liệu biển báo VN công khai (Roboflow...) là bộ PHÁT HIỆN đối tượng (ảnh cả cảnh + file nhãn
 # YOLO), không phải thư mục ảnh theo lớp. Script này có 3 lệnh con:

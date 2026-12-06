@@ -1,7 +1,7 @@
 # Chức năng 3 - đánh giá mô hình: accuracy, precision/recall/F1 từng lớp, ma trận nhầm lẫn,
 # các cặp biển hay bị nhầm, và độ bền khi gặp điều kiện xấu (tối, mưa, nghiêng, bị che).
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 import json
 
 import keras

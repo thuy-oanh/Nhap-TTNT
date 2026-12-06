@@ -1,6 +1,6 @@
 # Chức năng 3 - công cụ cắt tay từng biển báo từ ảnh chụp cả đường phố (ảnh nhóm tự chụp).
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Vì sao cần: mô hình CNN nhận ảnh CẮT SÁT biển, còn ảnh tự chụp thường là cả cảnh (biển rất nhỏ).
 # Cách dùng (thư mục nguồn có dạng <lớp>/*.jpg, ví dụ CNN/p130/xxx.jpg):

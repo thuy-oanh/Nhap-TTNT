@@ -1,6 +1,6 @@
 # Chức năng 3 - kiểm thử "ngoài": chấm mô hình trên ảnh thật nhóm tự chụp (đã cắt sát biển).
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 #     python src/model/danh_gia_anh_ngoai.py                  # mặc định đọc data/ngoai/<lớp>/*.jpg
 #     python src/model/danh_gia_anh_ngoai.py --mo_hinh cnn

@@ -1,6 +1,6 @@
 # Chức năng 3 - hai kiến trúc: (1) CNN tự thiết kế, (2) MobileNetV2 transfer learning.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Cả hai mô hình nhận ảnh RGB thô giá trị 0..255 (bước chuẩn hóa nằm TRONG mô hình),
 # nên khi suy luận không cần tự chia 255 -> file .keras dùng độc lập được.

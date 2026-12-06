@@ -1,18 +1,24 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 import math
 import csv
 import os
 
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, "..", ".."))
 DATA_SAMPLE_DIR = os.path.join(PROJECT_ROOT, "data", "sample")
+GIAODIEN_DIR = os.path.join(BASE_DIR, "giaodien")
 
-app = Flask(__name__, template_folder=os.path.join(BASE_DIR, "giaodien"))
+app = Flask(
+    __name__,
+    template_folder=GIAODIEN_DIR,
+    static_folder=GIAODIEN_DIR,
+    static_url_path="/static",
+)
 
 FILE_TRAM = os.path.join(DATA_SAMPLE_DIR, "tram.csv")
 FILE_TUYEN = os.path.join(DATA_SAMPLE_DIR, "tuyen.csv")
 DULIEU_BAYES = os.path.join(DATA_SAMPLE_DIR, "dulieubayes.csv")
+
 
 # 1. Đồ thị
 
@@ -55,6 +61,7 @@ def TaoDoThi():
             print(f"Lỗi đọc {FILE_TUYEN}: {e}")
     return do_thi
 
+
 # 2. Heuristic
 
 def TinhHeuristic(tram_a, tram_b, toa_do_tram):
@@ -67,7 +74,6 @@ def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
     toa_do_tram = TaiDanhSachTram()
     do_thi = TaoDoThi()
 
-    # Trạng thái: (f_cost, g_cost, ViTri, TuyenDangDi, TongTg, TongVe, SoChuyen, LoTrinh, CacTram)
     hang_doi = [(0, 0, DiemDi, "Bắt đầu", 0, 0, 0, [f"Bắt đầu tại: {DiemDi}"], [DiemDi])]
     da_duyet = {}
 
@@ -124,7 +130,8 @@ def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
 
     return {"ThanhCong": False}
 
-# 3 . Bayes
+
+# 3. Bayes
 
 def tai_dulieu_bayes():
     dulieu = []
@@ -183,12 +190,23 @@ def dudoan_bayes(khunggio_nhap, thoitiet_nhap):
     tgkhi_them = xacsuat_tre * 40
     return round(xacsuat_tre * 100, 1), round(tgkhi_them, 1)
 
-# 4. HTML
+
+# 4. HTML & API
 
 @app.route("/")
 def trang_chu():
     danh_sach_tram = sorted(list(TaiDanhSachTram().keys()))
     return render_template("dichuyenxanh.html", danh_sach_tram=danh_sach_tram)
+
+
+@app.route("/css/<path:filename>")
+def phuc_vu_css(filename):
+    return send_from_directory(os.path.join(GIAODIEN_DIR, "css"), filename)
+
+
+@app.route("/js/<path:filename>")
+def phuc_vu_js(filename):
+    return send_from_directory(os.path.join(GIAODIEN_DIR, "js"), filename)
 
 
 @app.route("/tim-lo-trinh", methods=["POST"])
@@ -234,8 +252,11 @@ def api_danh_sach_tuyen():
     return jsonify(tuyen_list)
 
 
+
+
+
+
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=5000)
-
-
+    cong = int(os.environ.get("PORT", 5000))
+    app.run(host="127.0.0.1", port=cong, debug=False)
 

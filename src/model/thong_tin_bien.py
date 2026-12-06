@@ -1,6 +1,6 @@
 # Chức năng 3 - thông tin từng loại biển báo (tên, ý nghĩa) để Chức năng 4 hiển thị.
-# Người phụ trách: <ĐIỀN TÊN THÀNH VIÊN>
-# AI-assisted: Claude (Anthropic) - nhóm đã đọc, chạy lại và chỉnh sửa (khai báo trong Mẫu 04)
+# Người phụ trách: Nguyễn Lê Thúy Oanh
+# AI-assisted: Claude (Anthropic) - khai báo trong Mẫu 04
 #
 # Nguồn: "nguon" = "excel_nhom" là ý nghĩa lấy từ file Giai_Thich_Bien_Bao_CNN.xlsx của nhóm;
 #        "nguon" = "nhom_du_thao" là bản nháp, nhóm PHẢI đối chiếu QCVN 41:2024/BGTVT trước khi nộp.
