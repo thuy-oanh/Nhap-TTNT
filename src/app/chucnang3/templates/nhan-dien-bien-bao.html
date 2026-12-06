@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chức năng 3 - Nhận diện biển báo</title>
+    <link rel="stylesheet" href="/chucnang3-css/chucnang3.css">
+</head>
+<body>
+    <main class="khung">
+        <button class="ve-trang-chu" type="button" onclick="window.location.href='/'">← Trang chủ</button>
+        <h1>Chức năng 3 - Nhận diện biển báo</h1>
+        <form id="form-nhan-dien">
+            <label for="anh-bien-bao">Chọn ảnh biển báo (JPG, PNG, WEBP)</label>
+            <input id="anh-bien-bao" name="anh" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <img id="xem-truoc" alt="Ảnh xem trước" hidden>
+            <button id="nut-nhan-dien" type="submit">Nhận diện</button>
+        </form>
+        <section id="ket-qua" aria-live="polite"></section>
+    </main>
+    <script src="/chucnang3-js/chucnang3.js"></script>
+</body>
+</html>

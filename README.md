@@ -9,25 +9,40 @@ Nguyễn Huỳnh Bảo Châu - 50.01.104.018
 
 
 2. Môi trường đã chạy thử
-Ngôn ngữ lập trình: 3.14.7
+Ngôn ngữ lập trình: Python 3.11 (khuyến nghị để tương thích TensorFlow trong requirements.txt)
 Framework web: Flask 3.1.3
 Hệ điều hành: Windows 10/11 64-bit
 Giao diện: HTML, CSS, JavaScript
 Trình duyệt kiểm thử: Google Chrome (Trên laptop), Microsoft Edge (Trên laptop)
-Lưu ý: Đây là thông tin môi trường được ghi nhận khi chạy thử dự án. Nếu máy sử dụng phiên bản Python hoặc Flask khác, cần kiểm tra khả năng tương thích trước khi thực hiện kiểm thử.
+Lưu ý: Nên dùng Python 3.11 64-bit để các thư viện CNN cài đặt đúng phiên bản.
 
-3. Cài đặt môi trường
-Mở Terminal tại thư mục gốc của dự án (Nhom35_De04).
-Cài đặt các thư viện được khai báo trong requirements.txt:
+3. Cài đặt lần đầu (Windows)
+Các bước sau dành cho lần đầu tải/giải nén dự án trên máy tính:
+1. Cài Python 3.11 64-bit và chọn tùy chọn thêm Python vào PATH khi cài đặt.
+2. Mở PowerShell tại thư mục gốc dự án (thư mục có README.md và requirements.txt). Nếu vừa tải file ZIP, hãy giải nén trước rồi mới mở PowerShell tại thư mục đó.
+3. Kiểm tra Python Launcher:
+	py -3.11 --version
+4. Tạo và kích hoạt môi trường ảo:
+	py -3.11 -m venv .venv
+	.\.venv\Scripts\Activate.ps1
+5. Cài các thư viện cần thiết:
+	python -m pip install --upgrade pip
 	python -m pip install -r requirements.txt
+6. Chờ quá trình cài đặt hoàn tất; TensorFlow có thể tải khá nhiều dữ liệu. Kiểm tra nhanh:
+	python -c "import flask, tensorflow, keras; print('Cài thư viện thành công')"
 
-Kiểm tra phiên bản Python và Flask:
-	python --version
-	python -m pip show Flask
-
-Nếu chưa cài đặt Flask hoặc lệnh cài đặt ở trên báo thiếu thư viện, kiểm tra nội dung requirements.txt và thực hiện lại lệnh cài đặt.
+Nếu lệnh py không được nhận diện, cài lại Python 3.11 và bật Python Launcher/PATH. Nếu PowerShell báo không cho chạy Activate.ps1, có thể bỏ qua kích hoạt môi trường ảo và chạy các lệnh cài đặt/khởi động bằng .venv\Scripts\python.exe.
 
 4. Cách chạy chương trình
+4.0. Chạy website tích hợp “Di Chuyển Xanh”
+Tại thư mục gốc dự án, bật môi trường ảo nếu chưa bật:
+	.\.venv\Scripts\Activate.ps1
+Sau đó khởi động Flask:
+	python src\app\trangchu.py
+Giữ cửa sổ PowerShell đang chạy và mở trình duyệt tại http://127.0.0.1:5000 (dùng http, không dùng https). Trang chủ có hai tab:
+- Lộ trình: chọn điểm đi, điểm đến, giờ khởi hành và tiêu chí để xem tối đa 3 lộ trình trên bản đồ, cùng thời gian, số lần chuyển tuyến và chi phí. Giờ cao điểm được suy ra từ giờ khởi hành; ước lượng trễ xe buýt dùng dữ liệu Bayes với thời tiết giả định nắng.
+- Biển báo: tải ảnh lên để xem và so sánh dự đoán của CNN tự thiết kế với MobileNetV2, gồm tên biển và độ tin cậy. Mô hình có macro-F1 cao hơn trong tập đánh giá được chọn làm kết quả đưa sang hệ chuyên gia; người dùng có thể xem lỗi/căn cứ xử phạt liên quan trong tình huống giả định. Kết quả chỉ mang tính tham khảo.
+Dừng máy chủ bằng Ctrl+C.
 4.1. Chạy kiểm thử tổng hợp ba chức năng
 Tại thư mục gốc dự án, chạy:
 	python demo.py
@@ -87,7 +102,7 @@ Dùng trong Chức năng 4: from nhan_dien import NhanDienBienBao; NhanDienBienB
 Các tệp dữ liệu được sử dụng:
 - data/sample/tram.csv: thông tin các ga/trạm trong mạng lưới giao thông.
 - data/sample/tuyen.csv: thông tin tuyến và kết nối giữa các điểm.
-- Mạng lưới được mô tả trong đồ án gồm 14 ga Metro số 1 (Bến Thành – Suối Tiên), 21 trạm xe buýt thuộc 4 tuyến xe buýt TP.HCM (tuyến 01, 03, 04, 06) và các tuyến đi bộ kết nối.
+- Mạng lưới được mô tả trong đồ án gồm 14 ga Metro số 1 (Bến Thành – Suối Tiên), các trạm xe buýt thuộc 8 tuyến xe buýt TP.HCM (tuyến 01, 03, 04, 06, 155, 156V, 158, 159) và các tuyến đi bộ kết nối.
 Nguồn tham khảo thông tin tuyến và trạm xe buýt:
 - Trung tâm Quản lý Giao thông công cộng TP.HCM: http://buyttphcm.com.vn/
 Thông tin giá vé được sử dụng trong dữ liệu/mô hình:
@@ -99,7 +114,7 @@ Giá vé trong chương trình là dữ liệu phục vụ đồ án. Người d
 Tệp dữ liệu:
 - data/sample/dulieubayes.csv
 Dữ liệu sử dụng các thuộc tính:
-- Khung giờ: Thấp điểm, Bình thường, Cao điểm.
+- Khung giờ: Bình thường, Cao điểm.
 - Thời tiết: Nắng, Mưa.
 - Tình trạng chuyến: dùng làm dữ liệu để ước lượng xác suất trễ.
 Dữ liệu khung giờ Thấp điểm được mô phỏng bổ sung nhằm có thêm trường hợp phục vụ kiểm thử. Vì vậy, không nên xem toàn bộ dữ liệu trong tệp là dữ liệu lịch sử thực tế được thu thập từ đơn vị vận tải.

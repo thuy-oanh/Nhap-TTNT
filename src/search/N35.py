@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify, send_from_directory
 import math
 import csv
 import os
+import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, "..", ".."))
@@ -64,18 +65,40 @@ def TaoDoThi():
 
 # 2. Heuristic
 
+def TinhVanTocLonNhat(toa_do_tram, do_thi):
+    van_toc_lon_nhat = 0.0
+    for tram_di, cac_canh in do_thi.items():
+        x1, y1 = toa_do_tram.get(tram_di, (0, 0))
+        for tram_den, _, tg_di, _, _ in cac_canh:
+            x2, y2 = toa_do_tram.get(tram_den, (0, 0))
+            if tg_di > 0:
+                van_toc_lon_nhat = max(
+                    van_toc_lon_nhat,
+                    math.hypot(x2 - x1, y2 - y1) / tg_di,
+                )
+    return van_toc_lon_nhat
+
+
 def TinhHeuristic(tram_a, tram_b, toa_do_tram):
     x1, y1 = toa_do_tram.get(tram_a, (0, 0))
     x2, y2 = toa_do_tram.get(tram_b, (0, 0))
-    return math.hypot(x2 - x1, y2 - y1)
+    khoang_cach = math.hypot(x2 - x1, y2 - y1)
+    return khoang_cach / VAN_TOC_MAX if VAN_TOC_MAX > 0 else khoang_cach
+
+
+TOA_DO_TRAM = TaiDanhSachTram()
+DO_THI_MAC_DINH = TaoDoThi()
+VAN_TOC_MAX = TinhVanTocLonNhat(TOA_DO_TRAM, DO_THI_MAC_DINH)
 
 
 def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
+    bat_dau_ms = time.perf_counter()
     toa_do_tram = TaiDanhSachTram()
     do_thi = TaoDoThi()
 
     hang_doi = [(0, 0, DiemDi, "Bắt đầu", 0, 0, 0, [f"Bắt đầu tại: {DiemDi}"], [DiemDi])]
     da_duyet = {}
+    so_nut_mo_rong = 0
 
     while hang_doi:
         hang_doi.sort(key=lambda x: x[0])
@@ -89,8 +112,12 @@ def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
                 "SoChuyen": max(0, so_chuyen - 1),
                 "LoTrinh": lo_trinh,
                 "CacTram": cac_tram,
+                "ChiPhi": round(g_cost, 6),
+                "SoNutMoRong": so_nut_mo_rong,
+                "ThoiGianMs": round((time.perf_counter() - bat_dau_ms) * 1000, 3),
             }
 
+        so_nut_mo_rong += 1
         trang_thai = (hien_tai, tuyen_ht)
         if trang_thai in da_duyet and da_duyet[trang_thai] <= g_cost:
             continue
@@ -128,7 +155,12 @@ def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
                 cac_tram + [ke],
             ))
 
-    return {"ThanhCong": False}
+    return {
+        "ThanhCong": False,
+        "ChiPhi": 0,
+        "SoNutMoRong": so_nut_mo_rong,
+        "ThoiGianMs": round((time.perf_counter() - bat_dau_ms) * 1000, 3),
+    }
 
 
 # 3. Bayes

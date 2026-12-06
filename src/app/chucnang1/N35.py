@@ -1,7 +1,10 @@
 from flask import Flask, render_template, request, jsonify
 import math
 import csv
+import heapq
+import itertools
 import os
+import time
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -62,19 +65,38 @@ def TaoDoThi():
 
 # 2. Heuristic
 
+def TinhVanTocLonNhat(toa_do_tram, do_thi):
+    van_toc_lon_nhat = 0.0
+    for tram_di, cac_canh in do_thi.items():
+        x1, y1 = toa_do_tram.get(tram_di, (0, 0))
+        for tram_den, _, tg_di, _, _ in cac_canh:
+            x2, y2 = toa_do_tram.get(tram_den, (0, 0))
+            if tg_di > 0:
+                van_toc_lon_nhat = max(van_toc_lon_nhat, math.hypot(x2 - x1, y2 - y1) / tg_di)
+    return van_toc_lon_nhat
+
+
 def TinhHeuristic(tram_a, tram_b, toa_do_tram):
     x1, y1 = toa_do_tram.get(tram_a, (0, 0))
     x2, y2 = toa_do_tram.get(tram_b, (0, 0))
-    return math.hypot(x2 - x1, y2 - y1)
+    khoang_cach = math.hypot(x2 - x1, y2 - y1)
+    return khoang_cach / VAN_TOC_MAX if VAN_TOC_MAX > 0 else khoang_cach
+
+
+TOA_DO_TRAM = TaiDanhSachTram()
+DO_THI_MAC_DINH = TaoDoThi()
+VAN_TOC_MAX = TinhVanTocLonNhat(TOA_DO_TRAM, DO_THI_MAC_DINH)
 
 
 def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
+    bat_dau_ms = time.perf_counter()
     toa_do_tram = TaiDanhSachTram()
     do_thi = TaoDoThi()
 
     # Trạng thái: (f_cost, g_cost, ViTri, TuyenDangDi, TongTg, TongVe, SoChuyen, LoTrinh, CacTram)
     hang_doi = [(0, 0, DiemDi, "Bắt đầu", 0, 0, 0, [f"Bắt đầu tại: {DiemDi}"], [DiemDi])]
     da_duyet = {}
+    so_nut_mo_rong = 0
 
     while hang_doi:
         hang_doi.sort(key=lambda x: x[0])
@@ -88,8 +110,12 @@ def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
                 "SoChuyen": max(0, so_chuyen - 1),
                 "LoTrinh": lo_trinh,
                 "CacTram": cac_tram,
+                "ChiPhi": round(g_cost, 6),
+                "SoNutMoRong": so_nut_mo_rong,
+                "ThoiGianMs": round((time.perf_counter() - bat_dau_ms) * 1000, 3),
             }
 
+        so_nut_mo_rong += 1
         trang_thai = (hien_tai, tuyen_ht)
         if trang_thai in da_duyet and da_duyet[trang_thai] <= g_cost:
             continue
@@ -127,7 +153,81 @@ def TimDuong(DiemDi, DiemDen, ThuatToan, TieuChi, TgTreBuyt):
                 cac_tram + [ke],
             ))
 
-    return {"ThanhCong": False}
+    return {
+        "ThanhCong": False,
+        "ChiPhi": 0,
+        "SoNutMoRong": so_nut_mo_rong,
+        "ThoiGianMs": round((time.perf_counter() - bat_dau_ms) * 1000, 3),
+    }
+
+
+def TimTop3Duong(diem_di, diem_den, tieu_chi, tg_tre_buyt, so_luong=3):
+    do_thi = TaoDoThi()
+    hang_doi = []
+    thu_tu = itertools.count()
+    heapq.heappush(hang_doi, (0, next(thu_tu), diem_di, "Bắt đầu", None, 0, 0, 0, [diem_di], []))
+    ket_qua = []
+    da_co = set()
+
+    while hang_doi and len(ket_qua) < so_luong:
+        chi_phi, _, hien_tai, tuyen_ht, tuyen_xe_truoc, tong_tg, tong_ve, so_chuyen, cac_tram, cac_canh = heapq.heappop(hang_doi)
+        if hien_tai == diem_den:
+            ma_duong = tuple((canh["v"], canh["tuyen"]) for canh in cac_canh)
+            if ma_duong in da_co:
+                continue
+            da_co.add(ma_duong)
+            ket_qua.append({
+                "ThanhCong": True,
+                "TongTg": round(tong_tg, 1),
+                "TongVe": tong_ve,
+                "SoChuyen": so_chuyen,
+                "ChiPhi": round(chi_phi, 6),
+                "CacTram": cac_tram,
+                "CacCanh": cac_canh,
+            })
+            continue
+
+        for ke, tuyen_ke, tg_di, tg_cho, gia_ve in do_thi.get(hien_tai, []):
+            if ke in cac_tram:
+                continue
+            la_di_bo = "đi bộ" in tuyen_ke.lower() or "di bo" in tuyen_ke.lower()
+            doi_tuyen = not la_di_bo and tuyen_ht != tuyen_ke
+            phat_chuyen = 5 if doi_tuyen and tuyen_ht != "Bắt đầu" else 0
+            cho_thuc_te = (tg_cho + (tg_tre_buyt if "Buýt" in tuyen_ke else 0)) if tuyen_ht != tuyen_ke else 0
+            ve_thuc_te = gia_ve if tuyen_ht != tuyen_ke else 0
+            tg_canh = tg_di + cho_thuc_te + phat_chuyen
+            doi_chuyen_thuc_te = not la_di_bo and tuyen_xe_truoc is not None and tuyen_ke != tuyen_xe_truoc
+            tuyen_xe_tiep = tuyen_xe_truoc if la_di_bo else tuyen_ke
+
+            if tieu_chi == "Nhanh nhất":
+                trong_so = tg_canh
+            elif tieu_chi == "Ít chuyển tuyến nhất":
+                trong_so = (1000 if doi_chuyen_thuc_te else 0) + tg_canh
+            else:
+                trong_so = ve_thuc_te + tg_canh * 0.01
+
+            canh = {
+                "u": hien_tai,
+                "v": ke,
+                "tuyen": tuyen_ke,
+                "thoi_gian": round(tg_canh, 1),
+                "gia_ve": ve_thuc_te,
+                "loai": "dibo" if la_di_bo else ("metro" if "metro" in tuyen_ke.lower() else "buyt"),
+            }
+            heapq.heappush(hang_doi, (
+                chi_phi + trong_so,
+                next(thu_tu),
+                ke,
+                tuyen_ke,
+                tuyen_xe_tiep,
+                tong_tg + tg_canh,
+                tong_ve + ve_thuc_te,
+                so_chuyen + (1 if doi_chuyen_thuc_te else 0),
+                cac_tram + [ke],
+                cac_canh + [canh],
+            ))
+
+    return ket_qua
 
 # 3 . Bayes
 

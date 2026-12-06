@@ -1,6 +1,7 @@
 import csv
 import os
 import sys
+from datetime import datetime
 from flask import Flask, jsonify, render_template, render_template_string, request, send_from_directory
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -8,9 +9,11 @@ GIAODIEN_TRANGCHU_DIR = os.path.join(APP_DIR, "giaodientrangchu")
 CHUCNANG1_DIR = os.path.join(APP_DIR, "chucnang1")
 SEARCH_UI_DIR = os.path.join(CHUCNANG1_DIR, "giaodien")
 CHUCNANG2_DIR = os.path.join(APP_DIR, "chucnang2")
+CHUCNANG3_DIR = os.path.join(APP_DIR, "chucnang3")
+MODEL_DIR = os.path.abspath(os.path.join(APP_DIR, "..", "model"))
 DATA_SAMPLE_DIR = os.path.abspath(os.path.join(APP_DIR, "..", "..", "data", "sample"))
 
-for p in (CHUCNANG1_DIR, CHUCNANG2_DIR):
+for p in (CHUCNANG1_DIR, CHUCNANG2_DIR, CHUCNANG3_DIR, MODEL_DIR):
     if p not in sys.path:
         sys.path.insert(0, p)
 
@@ -83,6 +86,52 @@ def api_tim_lo_trinh():
     ketqua["xs_tre"] = xs_tre
     ketqua["tg_tre_buyt"] = tg_tre_buyt
     return jsonify(ketqua)
+
+
+@app.route("/api/lo-trinh-tot-nhat", methods=["POST"])
+def api_lo_trinh_tot_nhat():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"success": False, "error": "Dữ liệu tìm lộ trình không hợp lệ."}), 400
+
+    diem_di = str(data.get("diem_di", "")).strip()
+    diem_den = str(data.get("diem_den", "")).strip()
+    tieu_chi = data.get("tieu_chi", "Nhanh nhất")
+    gio_di = data.get("gio_di", "08:00")
+    toa_do = search_mod.TaiDanhSachTram()
+    if diem_di not in toa_do or diem_den not in toa_do:
+        return jsonify({"success": False, "error": "Vui lòng chọn điểm đi và điểm đến hợp lệ."}), 400
+    if diem_di == diem_den:
+        return jsonify({"success": False, "error": "Điểm đi và điểm đến phải khác nhau."}), 400
+    if tieu_chi not in ("Nhanh nhất", "Ít chuyển tuyến nhất", "Rẻ nhất"):
+        return jsonify({"success": False, "error": "Tiêu chí tìm đường không hợp lệ."}), 400
+
+    try:
+        thoi_diem = datetime.strptime(gio_di, "%H:%M").time()
+    except (TypeError, ValueError):
+        return jsonify({"success": False, "error": "Giờ khởi hành không hợp lệ."}), 400
+
+    la_gio_cao_diem = 6 <= thoi_diem.hour < 9 or 16 <= thoi_diem.hour < 19
+    khung_gio = "Cao điểm" if la_gio_cao_diem else "Bình thường"
+    xs_tre, tg_tre = search_mod.dudoan_bayes(khung_gio, "Nắng")
+    routes = search_mod.TimTop3Duong(diem_di, diem_den, tieu_chi, tg_tre, 3)
+    if not routes:
+        return jsonify({"success": False, "error": "Không tìm được lộ trình giữa hai điểm đã chọn."}), 404
+
+    for route in routes:
+        route["CacToaDo"] = [
+            {"ten": ten, "x": toa_do[ten][0], "y": toa_do[ten][1]}
+            for ten in route["CacTram"] if ten in toa_do
+        ]
+    return jsonify({
+        "success": True,
+        "routes": routes,
+        "gio_di": gio_di,
+        "khung_gio": khung_gio,
+        "xac_suat_tre": xs_tre,
+        "thoi_gian_tre_uoc_tinh": tg_tre,
+        "thoi_tiet_gia_dinh": "Nắng",
+    })
 
 
 @app.route("/api/tram")
@@ -173,6 +222,61 @@ def analyze():
 def sample_backward():
     result = expert.Cau_60km()
     return jsonify({"success": True, "result": result})
+
+
+# CHỨC NĂNG 3
+@app.route("/chucnang3")
+def chuc_nang_3():
+    duong_dan = os.path.join(CHUCNANG3_DIR, "templates", "nhan-dien-bien-bao.html")
+    with open(duong_dan, encoding="utf-8") as f:
+        return f.read()
+
+
+@app.route("/chucnang3-css/<path:filename>")
+def chuc_nang_3_css(filename):
+    return send_from_directory(os.path.join(CHUCNANG3_DIR, "static", "css"), filename)
+
+
+@app.route("/chucnang3-js/<path:filename>")
+def chuc_nang_3_js(filename):
+    return send_from_directory(os.path.join(CHUCNANG3_DIR, "static", "js"), filename)
+
+
+@app.route("/api/nhan-dien-bien-bao", methods=["POST"])
+def api_nhan_dien_bien_bao():
+    tep = request.files.get("anh")
+    if tep is None or not tep.filename:
+        return jsonify({"success": False, "error": "Vui lòng chọn một ảnh biển báo."}), 400
+
+    try:
+        from nhan_dien import NhanDienBienBao, chon_mo_hinh_tot_nhat
+    except ImportError as loi:
+        app.logger.exception("Không thể nạp mô hình Chức năng 3")
+        return jsonify({"success": False, "error": f"Thiếu thư viện TensorFlow/Keras: {loi}"}), 503
+
+    try:
+        if not hasattr(app, "_cnn_nhan_dien_models"):
+            app._cnn_nhan_dien_models = {
+                "cnn": NhanDienBienBao("cnn"),
+                "mobilenetv2": NhanDienBienBao("mobilenetv2"),
+            }
+        anh = tep.read()
+        ket_qua_cac_model = {
+            ten: model.du_doan(anh, top_k=3)
+            for ten, model in app._cnn_nhan_dien_models.items()
+        }
+        model_duoc_chon = chon_mo_hinh_tot_nhat()
+        return jsonify({
+            "success": True,
+            "result": ket_qua_cac_model[model_duoc_chon],
+            "results": ket_qua_cac_model,
+            "selected_model": model_duoc_chon,
+        })
+    except FileNotFoundError as loi:
+        return jsonify({"success": False, "error": str(loi)}), 503
+    except Exception:
+        app.logger.exception("Lỗi khi nhận diện ảnh biển báo")
+        return jsonify({"success": False, "error": "Không thể xử lý ảnh này. Hãy thử ảnh JPG/PNG rõ hơn."}), 500
 
 
 

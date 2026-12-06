@@ -3,19 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ - Di Chuyển Xanh</title>
+    <title>Di Chuyển Xanh TP.HCM</title>
     <link rel="stylesheet" href="/trangchu-css/trangchu.css">
 </head>
 <body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Di Chuyển Xanh - Trang chủ">
+            <span class="brand-mark">DX</span>
+            <span><strong>DI CHUYỂN XANH</strong><small>TP. Hồ Chí Minh</small></span>
+        </a>
+        <span class="topbar-note">Giao thông công cộng · An toàn giao thông</span>
+    </header>
 
-    <div class="khung">
-        <h2>Di Chuyển Xanh TP.HCM</h2>
-        <div class="nhom-nut">
-            <button type="button" onclick="moChucNang1()">chức năng 1</button>
-            <button type="button" onclick="moChucNang2()">chức năng 2</button>
-        </div>
-    </div>
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">ĐỒ ÁN TRÍ TUỆ NHÂN TẠO · NHÓM 35</p>
+            <h1>Đi xanh hơn, an toàn hơn.</h1>
+            <p>Tìm hành trình đa phương thức hoặc tra cứu ý nghĩa và quy định liên quan đến biển báo.</p>
+        </section>
 
+        <nav class="tabs" role="tablist" aria-label="Chức năng ứng dụng">
+            <button class="tab active" id="tab-lo-trinh" role="tab" aria-selected="true" aria-controls="panel-lo-trinh" data-tab="lo-trinh">Lộ trình</button>
+            <button class="tab" id="tab-bien-bao" role="tab" aria-selected="false" aria-controls="panel-bien-bao" data-tab="bien-bao">Biển báo &amp; luật</button>
+        </nav>
+
+        <section class="panel active" id="panel-lo-trinh" role="tabpanel" aria-labelledby="tab-lo-trinh">
+            <div class="panel-heading">
+                <div><p class="eyebrow">LẬP KẾ HOẠCH DI CHUYỂN</p><h2>Tìm lộ trình phù hợp</h2></div>
+                <span class="badge">Metro · Xe buýt · Đi bộ</span>
+            </div>
+            <form id="form-lo-trinh" class="route-form">
+                <label>Điểm đi
+                    <select id="diem-di" required><option value="">Đang tải danh sách trạm…</option></select>
+                </label>
+                <button class="swap-button" id="doi-diem" type="button" aria-label="Đổi điểm đi và điểm đến">⇄</button>
+                <label>Điểm đến
+                    <select id="diem-den" required><option value="">Đang tải danh sách trạm…</option></select>
+                </label>
+                <label>Giờ khởi hành
+                    <input id="gio-di" type="time" value="08:00" required>
+                </label>
+                <label>Ưu tiên
+                    <select id="tieu-chi">
+                        <option value="Nhanh nhất">Nhanh nhất</option>
+                        <option value="Ít chuyển tuyến nhất">Ít chuyển tuyến nhất</option>
+                        <option value="Rẻ nhất">Rẻ nhất</option>
+                    </select>
+                </label>
+                <button class="primary-button route-submit" id="nut-tim-duong" type="submit">Tìm 3 lộ trình</button>
+            </form>
+            <p class="helper-text">Giờ cao điểm được ước lượng từ dữ liệu Bayes; thời tiết mặc định là nắng.</p>
+            <p class="status-message" id="loi-lo-trinh" aria-live="polite"></p>
+            <section id="ket-qua-lo-trinh" class="route-results" hidden>
+                <div class="results-heading"><div><p class="eyebrow">GỢI Ý THEO TIÊU CHÍ</p><h3>Top lộ trình</h3></div><p id="ghi-chu-bayes" class="helper-text"></p></div>
+                <div class="route-layout">
+                    <div class="route-list" id="danh-sach-lo-trinh"></div>
+                    <div class="map-card">
+                        <div class="map-heading"><strong id="ten-ban-do">Bản đồ tuyến</strong><span>Minh họa theo tọa độ dữ liệu</span></div>
+                        <div id="ban-do-lo-trinh" class="route-map" role="img" aria-label="Bản đồ lộ trình"></div>
+                        <div class="map-legend"><span><i class="dot metro"></i>Metro</span><span><i class="dot buyt"></i>Xe buýt</span><span><i class="dot dibo"></i>Đi bộ</span></div>
+                        <ol id="chi-tiet-chang" class="segment-list"></ol>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="panel" id="panel-bien-bao" role="tabpanel" aria-labelledby="tab-bien-bao" hidden>
+            <div class="panel-heading">
+                <div><p class="eyebrow">NHẬN DIỆN BẰNG CNN</p><h2>Tra cứu biển báo</h2></div>
+                <span class="badge">CNN + hệ luật giao thông</span>
+            </div>
+            <div class="sign-layout">
+                <form id="form-bien-bao" class="sign-form">
+                    <label class="upload-box" for="anh-bien-bao"><span class="upload-icon">↑</span><strong>Chọn ảnh biển báo</strong><small>JPG, PNG hoặc WEBP</small><input id="anh-bien-bao" name="anh" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+                    <div class="form-row">
+                        <label>Phương tiện
+                            <select id="loai-xe"><option value="xe_mo_to">Xe mô tô</option><option value="xe_gan_may">Xe gắn máy</option></select>
+                        </label>
+                        <label>Khu vực
+                            <select id="khu-vuc"><option value="kdc">Trong khu dân cư</option><option value="ngoai_kdc">Ngoài khu dân cư</option></select>
+                        </label>
+                    </div>
+                    <label>Loại đường
+                        <select id="loai-duong"><option value="duong_doi_nhieu_lan">Đường đôi, nhiều làn xe cơ giới</option><option value="duong_mot_lan_hoac_hai_chieu">Đường một làn hoặc hai chiều</option></select>
+                    </label>
+                    <label class="check-row"><input id="khong-chap-hanh" type="checkbox" checked><span>Tình huống giả định: người điều khiển không chấp hành biển</span></label>
+                    <p class="helper-text">Kết quả hệ luật là minh họa theo tình huống đã chọn, không thay thế tư vấn pháp lý.</p>
+                    <button class="primary-button" id="nut-nhan-dien" type="submit">Nhận diện và tra cứu luật</button>
+                </form>
+                <div class="sign-preview-card">
+                    <div id="khung-xem-truoc" class="preview-placeholder"><span>Ảnh biển báo sẽ hiển thị tại đây</span></div>
+                    <div id="ket-qua-bien-bao" class="sign-result" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer"><span>Di Chuyển Xanh · COMP1314</span><a href="/chucnang2">Mở trang hệ chuyên gia đầy đủ</a></footer>
+    </main>
     <script src="/trangchu-js/trangchu.js"></script>
 </body>
 </html>

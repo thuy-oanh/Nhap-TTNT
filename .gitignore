@@ -10,6 +10,7 @@ __pycache__/
 # IDE
 .idea/
 .vscode/
+.vs/
 
 # Chức năng 3: dữ liệu đầy đủ (rất nặng) KHÔNG đưa lên git -> ghi nguồn/link tải trong README.
 # Giữ lại data/sample/ (dữ liệu mẫu nhỏ) và models/ (file .keras đã huấn luyện).
